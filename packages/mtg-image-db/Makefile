@@ -1,4 +1,4 @@
-.PHONY: install build build-all download embed embed-contrast embed-contrast-aggressive build-all-contrast build-all-contrast-aggressive export deploy deploy-dev deploy-prod test query serve clean conda-cpu conda-gpu conda-mps install-cpu install-gpu install-mps preview-embed-input
+.PHONY: install build download embed export validate benchmark parity deploy-dev deploy-prod test test-perfect query serve clean conda-cpu conda-gpu conda-mps install-cpu install-gpu install-mps preview-embed-input
 
 PYTHON ?= python
 PORT ?= 8000
@@ -17,10 +17,10 @@ install:
 
 # Two-step build process (recommended)
 download:
-	$(PYTHON) download_images.py --kind unique_artwork --cache image_cache
+	$(PYTHON) download_images.py --kind unique_artwork --cache image_cache --bulk-dir bulk_data
 
 embed:
-	$(PYTHON) build_embeddings.py --kind unique_artwork --out index_out --cache image_cache --contrast 1.5
+	$(PYTHON) build_embeddings.py --kind unique_artwork --out index_out --cache image_cache --bulk-dir bulk_data --contrast $(CONTRAST)
 
 preview-embed-input:
 	@if [ -z "$(IMAGE)" ]; then echo "Usage: make preview-embed-input IMAGE=path/to/image [OUT=processed_preview.jpg] [SIZE=224] [CONTRAST=1.5]"; exit 1; fi
@@ -29,13 +29,31 @@ preview-embed-input:
 export:
 	$(PYTHON) export_for_browser.py --input-dir index_out --output-dir index_out
 
+validate:
+	$(PYTHON) validate_artifacts.py --input-dir index_out
+
+benchmark:
+	$(PYTHON) benchmark.py --input-dir index_out --corpus benchmarks/camera/manifest.json
+
+parity:
+	$(PYTHON) scripts/create_golden_fixture.py --image rvr-133-birds-of-paradise.png
+	node scripts/verify_browser_parity.mjs .cache/browser-parity index_out "Birds of Paradise"
+
+build: download embed export validate
+
 deploy-dev:
-	node scripts/deploy_to_blob.mjs --channel latest-dev --snapshot --input-dir index_out
+	$(MAKE) validate benchmark
+	node scripts/deploy_to_blob.mjs --channel latest-dev --input-dir index_out
 
 deploy-prod:
+	$(MAKE) validate benchmark
 	node scripts/deploy_to_blob.mjs --channel latest-prod --input-dir index_out
 
 test:
+	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
+	node --test scripts/deploy_to_blob.test.mjs
+
+test-perfect:
 	conda run -n mtg-faiss-mps $(PYTHON) test_perfect_match.py
 
 query:
@@ -48,6 +66,7 @@ serve:
 
 clean:
 	rm -rf image_cache
+	rm -rf bulk_data
 	rm -rf index_out
 
 # Conda helpers
