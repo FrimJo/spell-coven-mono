@@ -110,7 +110,7 @@ def test_perfect_match(image_path: Path, index_path: Path = None, meta_path: Pat
     Args:
         image_path: Path to the test image
         index_path: Path to FAISS index (default: index_out/mtg_cards.faiss)
-        meta_path: Path to metadata (default: index_out/meta.json)
+        meta_path: Path to diagnostic metadata (default: index_out/mtg_meta.jsonl)
 
     Returns:
         bool: True if test passes (score >= 0.99), False otherwise
@@ -120,7 +120,7 @@ def test_perfect_match(image_path: Path, index_path: Path = None, meta_path: Pat
     if index_path is None:
         index_path = Path(__file__).parent / "index_out" / "mtg_cards.faiss"
     if meta_path is None:
-        meta_path = Path(__file__).parent / "index_out" / "meta.json"
+        meta_path = Path(__file__).parent / "index_out" / "mtg_meta.jsonl"
 
     # Validate paths
     if not image_path.exists():
@@ -144,15 +144,13 @@ def test_perfect_match(image_path: Path, index_path: Path = None, meta_path: Pat
     # Load metadata
     import json
     with open(meta_path) as f:
-        meta_data = json.load(f)
-
-    # Get embedding dimension from metadata
-    embedding_dim = meta_data['shape'][1]
-    print(f"📊 Embedding dimension: {embedding_dim}")
+        diagnostic_records = [json.loads(line) for line in f if line.strip()]
 
     # Load FAISS index
     print(f"📂 Loading FAISS index...")
     index = faiss.read_index(str(index_path))
+    embedding_dim = index.d
+    print(f"📊 Embedding dimension: {embedding_dim}")
     print(f"   Index size: {index.ntotal} vectors")
     print()
 
@@ -161,7 +159,7 @@ def test_perfect_match(image_path: Path, index_path: Path = None, meta_path: Pat
     embedder = Embedder()
 
     # Load and preprocess image
-    img = load_image_rgb(image_path, target_size=256)
+    img = load_image_rgb(image_path, target_size=224, enhance_contrast=1.5)
     if img is None:
         print(f"❌ Failed to load image: {image_path}")
         return False
@@ -196,11 +194,9 @@ def test_perfect_match(image_path: Path, index_path: Path = None, meta_path: Pat
         print(f"✅ PASS: Perfect match found! Score {score:.6f} >= {threshold}")
 
         # Print matched card info
-        if 'records' in meta_data:
-            matched_card = meta_data['records'][matched_idx]
+        if matched_idx < len(diagnostic_records):
+            matched_card = diagnostic_records[matched_idx]
             print(f"   Matched card: {matched_card.get('name', 'Unknown')}")
-            if 'set' in matched_card:
-                print(f"   Set: {matched_card['set']}")
 
         return True
     else:
@@ -212,8 +208,8 @@ def test_perfect_match(image_path: Path, index_path: Path = None, meta_path: Pat
         distances_top5, indices_top5 = index.search(query_embedding.reshape(1, -1), k=5)
         for i, (dist, idx) in enumerate(zip(distances_top5[0], indices_top5[0])):
             card_name = "Unknown"
-            if 'records' in meta_data and idx < len(meta_data['records']):
-                card_name = meta_data['records'][idx].get('name', 'Unknown')
+            if idx < len(diagnostic_records):
+                card_name = diagnostic_records[idx].get('name', 'Unknown')
             print(f"   {i+1}. {card_name} (score: {dist:.6f})")
 
         return False
@@ -239,7 +235,7 @@ def main():
         "--meta-path",
         type=Path,
         default=None,
-        help="Path to metadata (default: index_out/meta.json)"
+        help="Path to diagnostic JSONL metadata (default: index_out/mtg_meta.jsonl)"
     )
     parser.add_argument(
         "--conda-env",
