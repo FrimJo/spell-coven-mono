@@ -9,11 +9,19 @@
     "./*": "./index_out/*"
   },
   "scripts": {
-    "build": "python3 download_images.py --kind unique_artwork --cache image_cache && python3 build_embeddings.py --out index_out --cache image_cache && python3 export_for_browser.py",
-    "export-browser": "python3 export_for_browser.py",
-    "test": "python3 test_perfect_match.py"
+    "build": "python download_images.py --kind unique_artwork --cache image_cache --bulk-dir bulk_data && python build_embeddings.py --kind unique_artwork --out index_out --cache image_cache --bulk-dir bulk_data && python export_for_browser.py && python validate_artifacts.py",
+    "export-browser": "python export_for_browser.py && python validate_artifacts.py",
+    "validate": "python validate_artifacts.py",
+    "benchmark": "python benchmark.py",
+    "test": "python -m unittest discover -s tests -p 'test_*.py' && node --test scripts/deploy_to_blob.test.mjs"
   },
   "devDependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@vercel/blob": "^2.0.0",
     "dotenv": "^17.2.3"
-  }
+  },
+  "trustedDependencies": [
+    "onnxruntime-node",
+    "protobufjs"
+  ]
 }
