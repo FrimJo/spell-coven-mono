@@ -4,14 +4,11 @@ Build FAISS index from cached images.
 This is step 2 of the build process - run after download_images.py
 """
 import argparse
-import gzip
-import hashlib
-import io
 import json
 import threading
 import time
 import gc
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Dict, Optional
 import numpy as np
@@ -21,109 +18,51 @@ from multiprocessing import cpu_count
 from multiprocessing.pool import ThreadPool
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
-import requests
 import torch
 import clip
-from PIL import Image, UnidentifiedImageError
+from PIL import Image
 
 # Import helpers
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 from helpers import validate_image, validate_args, safe_percentage
-from config import get_default_contrast
+from constants import (
+    DEFAULT_BULK_KIND,
+    DEFAULT_CONTRAST,
+    DEFAULT_TARGET_SIZE,
+    PYTHON_CLIP_COMMIT,
+    PYTHON_MODEL_NAME,
+)
+from preprocessing import load_preprocessed_image
+from scryfall_data import build_records, load_bulk_snapshot, safe_image_filename
 
 
 # ------------------------- Shared Utilities -------------------------
 
-def get_bulk_download_uri(kind: str) -> str:
-    """kind in {"unique_artwork", "default_cards", "all_cards"}"""
-    r = requests.get("https://api.scryfall.com/bulk-data", timeout=30)
-    r.raise_for_status()
-    data = r.json()["data"]
-    for item in data:
-        if item["type"] == kind:
-            return item["download_uri"]
-    raise ValueError(f"Bulk type '{kind}' not found. Available: {[d['type'] for d in data]}")
-
-def load_bulk(kind: str) -> List[dict]:
-    url = get_bulk_download_uri(kind)
-    r = requests.get(url, stream=True, timeout=60)
-    r.raise_for_status()
-    raw = r.content
-    if url.endswith(".gz"):
-        raw = gzip.GzipFile(fileobj=io.BytesIO(raw)).read()
-    cards = json.loads(raw)
-    return cards
-
-def face_image_urls(card: dict):
-    out = []
-    def pick_card_image(uris):
-        # Prefer higher-res sources for better embedding accuracy.
-        # "normal" is a good balance; fall back to larger sizes if needed.
-        return uris.get("png") or uris.get("large") or uris.get("normal") or uris.get("small") or uris.get("border_crop")
-
-    if "image_uris" in card:
-        card_url = pick_card_image(card["image_uris"])
-        if card_url:
-            out.append((card["name"], card_url, card_url, card.get("id")))
-
-    for i, f in enumerate(card.get("card_faces", [])):
-        if "image_uris" in f:
-            card_url = pick_card_image(f["image_uris"])
-            if card_url:
-                name = f.get("name") or card["name"]
-                face_id = (card.get("id") or "") + f":face:" + str(i)
-                out.append((name, card_url, card_url, face_id))
-    return out
-
-def safe_filename(url: str) -> str:
-    # stable cache name independent of query params
-    h = hashlib.sha1(url.encode("utf-8")).hexdigest()
-    ext = ".jpg"
-    if ".png" in url.lower():
-        ext = ".png"
-    return f"{h}{ext}"
-
-def load_image_rgb(path: Path, target_size: int = 224, enhance_contrast: float = 1.0) -> Optional[Image.Image]:
-    try:
-        img = Image.open(path).convert("RGB")
-
-        # Enhance contrast if requested (helps with blurry cards)
-        if enhance_contrast > 1.0:
-            from PIL import ImageEnhance
-            enhancer = ImageEnhance.Contrast(img)
-            img = enhancer.enhance(enhance_contrast)
-
-        # Pad to square with black borders to preserve all card information
-        # (card name, mana cost, text box, P/T are important for detection)
-        w, h = img.size
-        s = max(w, h)
-
-        # Create black canvas and center the card
-        padded = Image.new("RGB", (s, s), (0, 0, 0))
-        paste_x = (s - w) // 2
-        paste_y = (s - h) // 2
-        padded.paste(img, (paste_x, paste_y))
-
-        # Resize to target size
-        if s != target_size:
-            padded = padded.resize((target_size, target_size), Image.BICUBIC)
-        return padded
-    except (UnidentifiedImageError, OSError):
-        return None
+def load_image_rgb(path: Path, target_size: int = DEFAULT_TARGET_SIZE, enhance_contrast: float = DEFAULT_CONTRAST) -> Optional[Image.Image]:
+    """Backward-compatible alias for the canonical preprocessing function."""
+    return load_preprocessed_image(path, target_size=target_size, contrast=enhance_contrast)
 
 
 # ------------------------- Embeddings -------------------------
 
 class Embedder:
     def __init__(self, device: str = None):
-        if torch.backends.mps.is_available():
-          self.device = "mps"
+        if device is not None:
+            if device not in {"cpu", "cuda", "mps"}:
+                raise ValueError("device must be one of: cpu, cuda, mps")
+            if device == "cuda" and not torch.cuda.is_available():
+                raise RuntimeError("CUDA was requested but is unavailable")
+            if device == "mps" and not torch.backends.mps.is_available():
+                raise RuntimeError("MPS was requested but is unavailable")
+            self.device = device
+        elif torch.backends.mps.is_available():
+            self.device = "mps"
         elif torch.cuda.is_available():
-          self.device = "cuda"
+            self.device = "cuda"
         else:
-          self.device = "cpu"
-        self.model, self.preprocess = clip.load("ViT-B/32", device=self.device)  # 512-dim, 32px patch size - faster inference
+            self.device = "cpu"
+        self.model, self.preprocess = clip.load(PYTHON_MODEL_NAME, device=self.device)
         self.lock = threading.Lock()  # CLIP is thread-safe with a lock for transform
         # Get embedding dimension from model (ViT-B/32 = 512)
         self.embedding_dim = self.model.visual.output_dim
@@ -163,7 +102,7 @@ class Embedder:
 def _validate_cache_worker(args):
     """Worker function for parallel cache validation."""
     rec, cache_dir = args
-    cache_file = cache_dir / safe_filename(rec["image_url"])
+    cache_file = cache_dir / safe_image_filename(rec["image_url"])
 
     if not cache_file.exists() or cache_file.stat().st_size == 0:
         return None, "missing", {
@@ -196,13 +135,15 @@ def build_embeddings_from_cache(
     kind: str,
     out_dir: Path,
     cache_dir: Path,
+    bulk_dir: Path,
     limit: int = None,
     batch_size: int = 256,
     target_size: int = 224,
     validate_cache: bool = True,
     hnsw_m: int = 32,
     hnsw_ef_construction: int = 200,
-    enhance_contrast: float = 1.0
+    enhance_contrast: float = DEFAULT_CONTRAST,
+    device: str | None = None,
 ):
     """Build FAISS index from already-cached images."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -216,28 +157,12 @@ def build_embeddings_from_cache(
             f"Run download_images.py first to cache images."
         )
 
-    print(f"Loading Scryfall bulk '{kind}' for metadata...")
-    cards = load_bulk(kind)
+    print(f"Loading persisted Scryfall bulk '{kind}' for metadata...")
+    cards, bulk_snapshot = load_bulk_snapshot(bulk_dir, kind)
     print(f"Cards in bulk file: {len(cards):,}")
 
     # Gather metadata (same as download step)
-    records: List[Dict] = []
-    for c in cards:
-        for name, card_img_url, display_url, face_id in face_image_urls(c):
-            records.append({
-                "name": name,
-                "scryfall_id": c.get("id"),
-                "face_id": face_id,
-                "set": c.get("set"),
-                "collector_number": c.get("collector_number"),
-                "frame": c.get("frame"),
-                "layout": c.get("layout"),
-                "lang": c.get("lang"),
-                "colors": c.get("colors"),
-                "image_url": card_img_url,
-                "card_url": display_url,
-                "scryfall_uri": c.get("scryfall_uri"),
-            })
+    records: List[Dict] = build_records(cards)
 
     if limit:
         records = records[:limit]
@@ -306,7 +231,8 @@ def build_embeddings_from_cache(
 
     # Load + embed with parallel image loading (M2 Max optimization)
     print(f"Initializing CLIP model...")
-    embedder = Embedder()
+    embedder = Embedder(device=device)
+    print(f"Using device: {embedder.device}")
     embedding_dim = embedder.embedding_dim
     vecs = np.zeros((len(records), embedding_dim), dtype="float32")
     good = np.zeros((len(records),), dtype=bool)
@@ -418,8 +344,10 @@ def build_embeddings_from_cache(
     # Generate build manifest
     build_duration = time.time() - build_start_time
     manifest = {
-        "version": "1.0",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "version": "2.0",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "dataset_id": bulk_snapshot["dataset_id"],
+        "scryfall_snapshot": bulk_snapshot,
         "build_duration_seconds": round(build_duration, 2),
         "parameters": {
             "kind": kind,
@@ -428,7 +356,10 @@ def build_embeddings_from_cache(
             "hnsw_m": hnsw_m,
             "hnsw_ef_construction": hnsw_ef_construction,
             "validate_cache": validate_cache,
-            "enhance_contrast": enhance_contrast
+            "enhance_contrast": enhance_contrast,
+            "device": embedder.device,
+            "model_name": PYTHON_MODEL_NAME,
+            "python_clip_commit": PYTHON_CLIP_COMMIT,
         },
         "statistics": {
             "total_records": len(records),
@@ -471,18 +402,20 @@ def main():
     ap = argparse.ArgumentParser(
         description="Build FAISS index from cached images (Step 2 of 2)"
     )
-    ap.add_argument("--kind", default="unique_artwork",
+    ap.add_argument("--kind", default=DEFAULT_BULK_KIND,
                     choices=["unique_artwork", "default_cards", "all_cards"],
                     help="Which Scryfall bulk to use.")
     ap.add_argument("--out", default="index_out",
                     help="Directory to write index + metadata.")
     ap.add_argument("--cache", default="image_cache",
                     help="Directory with cached images.")
+    ap.add_argument("--bulk-dir", default="bulk_data",
+                    help="Directory containing the persisted Scryfall bulk snapshot.")
     ap.add_argument("--limit", type=int, default=None,
                     help="Limit number of faces (for testing).")
     ap.add_argument("--batch", type=int, default=256,
                     help="Embedding batch size (default: 256, optimized for M2 Max with 64GB RAM).")
-    ap.add_argument("--size", type=int, default=224,
+    ap.add_argument("--size", type=int, default=DEFAULT_TARGET_SIZE,
                     help="Square resize for images before CLIP preprocess (224px for ViT-B/32@224px).")
     ap.add_argument("--validate-cache", dest="validate_cache", action="store_true", default=True,
                     help="Validate cached images before embedding (default: enabled).")
@@ -492,8 +425,10 @@ def main():
                     help="HNSW M parameter (connectivity, default: 32). Higher = better recall, slower build.")
     ap.add_argument("--hnsw-ef-construction", type=int, default=200,
                     help="HNSW efConstruction parameter (build accuracy, default: 200). Higher = better quality, slower build.")
-    ap.add_argument("--contrast", type=float, default=get_default_contrast(),
+    ap.add_argument("--contrast", type=float, default=DEFAULT_CONTRAST,
                     help="Contrast enhancement factor (default: 1.5 recommended for blurry cards). Use 1.0 for no enhancement, 1.2 for 20%% boost.")
+    ap.add_argument("--device", choices=["cpu", "cuda", "mps"], default=None,
+                    help="Embedding device. Auto-detected when omitted.")
     args = ap.parse_args()
 
     # Validate CLI arguments
@@ -503,13 +438,15 @@ def main():
         kind=args.kind,
         out_dir=Path(args.out),
         cache_dir=Path(args.cache),
+        bulk_dir=Path(args.bulk_dir),
         limit=args.limit,
         batch_size=args.batch,
         target_size=args.size,
         validate_cache=args.validate_cache,
         hnsw_m=args.hnsw_m,
         hnsw_ef_construction=args.hnsw_ef_construction,
-        enhance_contrast=args.contrast
+        enhance_contrast=args.contrast,
+        device=args.device,
     )
 
 

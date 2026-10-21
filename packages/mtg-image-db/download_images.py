@@ -5,20 +5,20 @@ This is step 1 of the build process - run before build_embeddings.py
 """
 import argparse
 from pathlib import Path
-from typing import List, Dict, Optional
+from typing import Optional
 from tqdm import tqdm
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-# Import helpers from build script
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from build_embeddings import (
-    get_bulk_download_uri,
-    load_bulk,
-    face_image_urls,
-    safe_filename
-)
+from constants import DEFAULT_BULK_KIND
 from helpers import DownloadSession, atomic_write_stream, validate_args, safe_percentage
+from scryfall_data import (
+    build_records,
+    fetch_bulk_snapshot,
+    load_bulk_snapshot,
+    safe_image_filename,
+)
 
 
 def download_single_image(
@@ -37,7 +37,7 @@ def download_single_image(
     Returns:
         Tuple of (Path to cached file if successful, error message if failed)
     """
-    fp = cache_dir / safe_filename(url)
+    fp = cache_dir / safe_image_filename(url)
     
     # Skip if already cached with valid size
     if fp.exists() and fp.stat().st_size > 0:
@@ -64,6 +64,7 @@ def download_single_image(
 def download_all_images(
     kind: str,
     cache_dir: Path,
+    bulk_dir: Path,
     limit: int = None,
     workers: int = 16,
     timeout_connect: int = 5,
@@ -73,28 +74,14 @@ def download_all_images(
     """Download all card images with parallel workers and retry logic."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     
-    print(f"Loading Scryfall bulk '{kind}' ...")
-    cards = load_bulk(kind)
+    print(f"Downloading and persisting Scryfall bulk '{kind}' ...")
+    fetch_bulk_snapshot(bulk_dir, kind)
+    cards, snapshot = load_bulk_snapshot(bulk_dir, kind)
     print(f"Cards in bulk file: {len(cards):,}")
+    print(f"Dataset: {snapshot['dataset_id']}")
     
     # Gather metadata
-    records: List[Dict] = []
-    for c in cards:
-        for name, card_img_url, display_url, face_id in face_image_urls(c):
-            records.append({
-                "name": name,
-                "scryfall_id": c.get("id"),
-                "face_id": face_id,
-                "set": c.get("set"),
-                "collector_number": c.get("collector_number"),
-                "frame": c.get("frame"),
-                "layout": c.get("layout"),
-                "lang": c.get("lang"),
-                "colors": c.get("colors"),
-                "image_url": card_img_url,
-                "card_url": display_url,
-                "scryfall_uri": c.get("scryfall_uri"),
-            })
+    records = build_records(cards)
     
     if limit:
         records = records[:limit]
@@ -163,11 +150,13 @@ def main():
     ap = argparse.ArgumentParser(
         description="Download and cache MTG card images from Scryfall (Step 1 of 2)"
     )
-    ap.add_argument("--kind", default="unique_artwork",
+    ap.add_argument("--kind", default=DEFAULT_BULK_KIND,
                     choices=["unique_artwork", "default_cards", "all_cards"],
                     help="Which Scryfall bulk to use.")
     ap.add_argument("--cache", default="image_cache", 
                     help="Directory to cache downloaded images.")
+    ap.add_argument("--bulk-dir", default="bulk_data",
+                    help="Directory for the immutable Scryfall bulk snapshot.")
     ap.add_argument("--limit", type=int, default=None, 
                     help="Limit number of faces (for testing).")
     ap.add_argument("--workers", type=int, default=16,
@@ -186,6 +175,7 @@ def main():
     download_all_images(
         kind=args.kind,
         cache_dir=Path(args.cache),
+        bulk_dir=Path(args.bulk_dir),
         limit=args.limit,
         workers=args.workers,
         timeout_connect=args.timeout_connect,

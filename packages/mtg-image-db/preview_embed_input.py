@@ -6,29 +6,15 @@ This mirrors the preprocessing in build_embeddings.py (contrast, pad-to-square, 
 import argparse
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, UnidentifiedImageError
+from PIL import Image, UnidentifiedImageError
 
-from config import get_default_contrast
+from constants import DEFAULT_CONTRAST
+from preprocessing import preprocess_image
 
 
 def process_image(path: Path, target_size: int, enhance_contrast: float) -> Image.Image:
-    img = Image.open(path).convert("RGB")
-
-    if enhance_contrast > 1.0:
-        enhancer = ImageEnhance.Contrast(img)
-        img = enhancer.enhance(enhance_contrast)
-
-    w, h = img.size
-    s = max(w, h)
-    padded = Image.new("RGB", (s, s), (0, 0, 0))
-    paste_x = (s - w) // 2
-    paste_y = (s - h) // 2
-    padded.paste(img, (paste_x, paste_y))
-
-    if s != target_size:
-        padded = padded.resize((target_size, target_size), Image.BICUBIC)
-
-    return padded
+    with Image.open(path) as image:
+        return preprocess_image(image, target_size=target_size, contrast=enhance_contrast)
 
 
 def main() -> None:
@@ -46,7 +32,7 @@ def main() -> None:
     ap.add_argument(
         "--contrast",
         type=float,
-        default=get_default_contrast(),
+        default=DEFAULT_CONTRAST,
         help="Contrast enhancement factor (default: 1.5).",
     )
     args = ap.parse_args()
