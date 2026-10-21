@@ -15,4 +15,4 @@ dependencies:
       - Pillow==10.4.0
       - numpy==1.26.4
       - tqdm==4.66.5
-      - git+https://github.com/openai/CLIP.git
+      - git+https://github.com/openai/CLIP.git@a1d48620a6f657fc6e0f0f4f99475b83e595c2e9

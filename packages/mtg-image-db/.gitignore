@@ -1,7 +1,9 @@
 image_cache/
+bulk_data/
 image_cache_v2/
 venv/
 index_out/
 index_out_v2/
 __pycache__/
+.cache/
 *.backup
