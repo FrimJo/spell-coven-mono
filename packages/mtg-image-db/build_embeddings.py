@@ -1,53 +1,82 @@
 #!/usr/bin/env python3
 """
-Build FAISS index from cached images.
-This is step 2 of the build process - run after download_images.py
+Embed the cached images of one persisted Scryfall snapshot.
+Step 2 of the build: run after download_images.py.
 """
 import argparse
+import hashlib
+import io
 import json
-import threading
+import os
+import sys
+import tempfile
 import time
-import gc
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Dict, Optional
+from typing import Iterator, List, Optional
+
 import numpy as np
 from tqdm import tqdm
-import faiss
-from multiprocessing import cpu_count
-from multiprocessing.pool import ThreadPool
-from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
-import torch
-import clip
-from PIL import Image
-
-# Import helpers
-import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from helpers import validate_image, validate_args, safe_percentage
 from constants import (
     DEFAULT_BULK_KIND,
     DEFAULT_CONTRAST,
     DEFAULT_TARGET_SIZE,
+    MIN_COVERAGE,
     PYTHON_CLIP_COMMIT,
     PYTHON_MODEL_NAME,
 )
+from helpers import atomic_write, safe_percentage, validate_args
 from preprocessing import load_preprocessed_image
 from scryfall_data import build_records, load_bulk_snapshot, safe_image_filename
 
-
-# ------------------------- Shared Utilities -------------------------
-
-def load_image_rgb(path: Path, target_size: int = DEFAULT_TARGET_SIZE, enhance_contrast: float = DEFAULT_CONTRAST) -> Optional[Image.Image]:
-    """Backward-compatible alias for the canonical preprocessing function."""
-    return load_preprocessed_image(path, target_size=target_size, contrast=enhance_contrast)
+# Bump when record selection or deduplication changes what a snapshot produces.
+RECORD_SELECTION_VERSION = 2
 
 
 # ------------------------- Embeddings -------------------------
 
+def _installed_clip_commit() -> Optional[str]:
+    from importlib import metadata
+
+    try:
+        direct_url = metadata.distribution("clip").read_text("direct_url.json")
+    except metadata.PackageNotFoundError:
+        return None
+    if not direct_url:
+        return None
+    return json.loads(direct_url).get("vcs_info", {}).get("commit_id")
+
+
+def runtime_provenance() -> dict:
+    """Measured versions of everything that shapes the vectors."""
+    from importlib import metadata
+
+    def version(name: str) -> Optional[str]:
+        try:
+            return metadata.version(name)
+        except metadata.PackageNotFoundError:
+            return None
+
+    return {
+        "python": sys.version.split()[0],
+        "clip_commit": _installed_clip_commit(),
+        "torch": version("torch"),
+        "torchvision": version("torchvision"),
+        "numpy": version("numpy"),
+        "pillow": version("Pillow"),
+        "faiss": version("faiss-cpu") or version("faiss-gpu") or version("faiss"),
+    }
+
+
 class Embedder:
-    def __init__(self, device: str = None):
+    def __init__(self, device: Optional[str] = None):
+        import clip
+        import torch
+
+        self._torch = torch
         if device is not None:
             if device not in {"cpu", "cuda", "mps"}:
                 raise ValueError("device must be one of: cpu, cuda, mps")
@@ -62,73 +91,100 @@ class Embedder:
             self.device = "cuda"
         else:
             self.device = "cpu"
-        self.model, self.preprocess = clip.load(PYTHON_MODEL_NAME, device=self.device)
-        self.lock = threading.Lock()  # CLIP is thread-safe with a lock for transform
-        # Get embedding dimension from model (ViT-B/32 = 512)
+        model, self.preprocess = clip.load(PYTHON_MODEL_NAME, device=self.device)
+        # clip.load keeps fp16 weights on GPUs; the browser model is fp32, so match it everywhere.
+        self.model = model.float().eval()
         self.embedding_dim = self.model.visual.output_dim
+        self.runtime = runtime_provenance()
 
-    def encode_images(self, pil_images: List[Image.Image]) -> np.ndarray:
-        tensors = []
+    def encode_images(self, images: List) -> np.ndarray:
+        if not images:
+            return np.zeros((0, self.embedding_dim), dtype="float32")
+        torch = self._torch
         with torch.no_grad():
-            for im in pil_images:
-                if im is None:
-                    tensors.append(None)
-                else:
-                    with self.lock:
-                        t = self.preprocess(im).unsqueeze(0)
-                    tensors.append(t)
-            batch = [t for t in tensors if t is not None]
-            if not batch:
-                return np.zeros((0, self.embedding_dim), dtype="float32")
-            x = torch.cat(batch, dim=0).to(self.device)
-            z = self.model.encode_image(x)
-            z = z / z.norm(dim=-1, keepdim=True)
-            arr = z.detach().cpu().numpy().astype("float32")
-        # Reinsert blanks for failed images
-        out = np.zeros((len(pil_images), self.embedding_dim), dtype="float32")
-        j = 0
-        for i, t in enumerate(tensors):
-            if t is None:
-                continue
-            out[i] = arr[j]
-            j += 1
-        return out
+            batch = torch.stack([self.preprocess(image) for image in images]).to(self.device)
+            features = self.model.encode_image(batch).float()
+            features = features / features.norm(dim=-1, keepdim=True)
+            return features.cpu().numpy().astype("float32")
 
 
-# ------------------------- Build Process -------------------------
+# ------------------------- Build -------------------------
+
+def _load_entry(entry):
+    index, path = entry
+    image = load_preprocessed_image(path)
+    if image is None:
+        return index, None, None
+    return index, image, hashlib.sha256(image.tobytes()).hexdigest()
 
 
-
-def _validate_cache_worker(args):
-    """Worker function for parallel cache validation."""
-    rec, cache_dir = args
-    cache_file = cache_dir / safe_image_filename(rec["image_url"])
-
-    if not cache_file.exists() or cache_file.stat().st_size == 0:
-        return None, "missing", {
-            "file": cache_file.name,
-            "url": rec["image_url"],
-            "name": rec.get("name", "unknown"),
-            "scryfall_id": rec.get("scryfall_id", "unknown")
-        }
-
-    is_valid, error = validate_image(cache_file)
-    if not is_valid:
-        return None, "invalid", {
-            "file": cache_file.name,
-            "reason": error,
-            "name": rec.get("name", "unknown")
-        }
-
-    return cache_file, "valid", None
+def _iter_loaded_batches(entries, batch_size: int, workers: int) -> Iterator[list]:
+    """Decode the next batch while the current one is being embedded."""
+    chunks = [entries[start:start + batch_size] for start in range(0, len(entries), batch_size)]
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        upcoming = [executor.submit(_load_entry, entry) for entry in chunks[0]] if chunks else []
+        for position in range(len(chunks)):
+            current = upcoming
+            following = chunks[position + 1] if position + 1 < len(chunks) else []
+            upcoming = [executor.submit(_load_entry, entry) for entry in following]
+            yield [future.result() for future in current]
 
 
-def _load_image_worker(args):
-    """Worker function for parallel image loading."""
-    idx, path, target_size, enhance_contrast = args
-    if path is None:
-        return idx, None
-    return idx, load_image_rgb(path, target_size=target_size, enhance_contrast=enhance_contrast)
+def _select_unique_images(records: list, input_hashes: dict) -> tuple[list, int, int]:
+    """Keep one row per distinct image; drop images shared by different identities.
+
+    An image shared across identities (e.g. Scryfall's "reverse face not yet
+    available" placeholder) cannot identify a card, so every row using it goes.
+    """
+    identities_by_hash: dict[str, set] = {}
+    for index, digest in input_hashes.items():
+        identities_by_hash.setdefault(digest, set()).add(records[index]["identity_id"])
+
+    kept, seen = [], set()
+    ambiguous = duplicates = 0
+    for index in sorted(input_hashes):
+        digest = input_hashes[index]
+        if len(identities_by_hash[digest]) > 1:
+            ambiguous += 1
+        elif digest in seen:
+            duplicates += 1
+        else:
+            seen.add(digest)
+            kept.append(index)
+    return kept, ambiguous, duplicates
+
+
+def _report(title: str, rows: list, describe) -> None:
+    if not rows:
+        return
+    print(f"⚠️  {title}: {len(rows):,}")
+    for row in rows[:10]:
+        print(f"     - {describe(row)}")
+    if len(rows) > 10:
+        print(f"     ... and {len(rows) - 10:,} more")
+
+
+def _write_faiss_index(vectors: np.ndarray, path: Path, hnsw_m: int, ef_construction: int) -> None:
+    import faiss
+
+    hnsw_index = faiss.IndexHNSWFlat(vectors.shape[1], hnsw_m, faiss.METRIC_INNER_PRODUCT)
+    hnsw_index.hnsw.efConstruction = ef_construction
+    index = faiss.IndexIDMap(hnsw_index)
+    index.add_with_ids(vectors, np.arange(vectors.shape[0]).astype("int64"))
+    handle, temp_name = tempfile.mkstemp(dir=path.parent, suffix=".part")
+    os.close(handle)
+    try:
+        faiss.write_index(index, temp_name)
+        os.replace(temp_name, path)
+    finally:
+        if os.path.exists(temp_name):
+            os.unlink(temp_name)
+
+
+def _write_output(path: Path, data: bytes) -> dict:
+    if not atomic_write(path, data):
+        raise OSError(f"Failed to write {path}")
+    return {"file": path.name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
 def build_embeddings_from_cache(
@@ -136,302 +192,180 @@ def build_embeddings_from_cache(
     out_dir: Path,
     cache_dir: Path,
     bulk_dir: Path,
-    limit: int = None,
+    limit: Optional[int] = None,
     batch_size: int = 256,
-    target_size: int = 224,
-    validate_cache: bool = True,
     hnsw_m: int = 32,
     hnsw_ef_construction: int = 200,
-    enhance_contrast: float = DEFAULT_CONTRAST,
-    device: str | None = None,
-):
-    """Build FAISS index from already-cached images."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    # Track build start time
+    device: Optional[str] = None,
+    min_coverage: float = MIN_COVERAGE,
+    embedder=None,
+    write_faiss: bool = True,
+) -> dict:
+    """Embed one snapshot's cached images; write nothing unless coverage passes."""
     build_start_time = time.time()
-
     if not cache_dir.exists():
-        raise SystemExit(
-            f"Cache directory {cache_dir} does not exist.\n"
-            f"Run download_images.py first to cache images."
-        )
+        raise SystemExit(f"Cache directory {cache_dir} does not exist. Run download_images.py first.")
 
-    print(f"Loading persisted Scryfall bulk '{kind}' for metadata...")
+    print(f"Loading persisted Scryfall bulk '{kind}'...")
     cards, bulk_snapshot = load_bulk_snapshot(bulk_dir, kind)
-    print(f"Cards in bulk file: {len(cards):,}")
-
-    # Gather metadata (same as download step)
-    records: List[Dict] = build_records(cards)
-
+    records = build_records(cards)
     if limit:
         records = records[:limit]
-        print(f"Limited to {limit} faces")
+        print(f"Limited to {limit} faces (diagnostic build; not publishable)")
+    if not records:
+        raise SystemExit("ERROR: No records to embed.")
+    print(f"Cards in bulk file: {len(cards):,}; faces to embed: {len(records):,}")
 
-    print(f"Total faces to embed: {len(records):,}")
-
-    # Guard against empty dataset
-    if len(records) == 0:
-        raise SystemExit("ERROR: No records to embed. Cannot create FAISS index from zero vectors.")
-
-    # Check which images are cached and validate them (parallel for M2 Max)
-    paths: List[Optional[Path]] = []
-    missing = 0
-    missing_images = []
-    validation_failed = 0
-    validation_failures = []
-
-    # Use multiprocessing for parallel validation
-    num_workers = min(cpu_count(), 8)  # Cap at 8 to avoid overwhelming I/O
-    desc = "Validating cached images (parallel)" if validate_cache else "Checking image cache (parallel)"
-    print(f"Using {num_workers} parallel workers for cache validation")
-
-    with ThreadPool(num_workers) as pool:
-        validation_args = [(rec, cache_dir) for rec in records]
-        results = list(tqdm(
-            pool.imap(_validate_cache_worker, validation_args, chunksize=64),
-            total=len(records),
-            desc=desc
-        ))
-
-    # Process results
-    for cache_file, status, error_info in results:
-        if status == "missing":
-            paths.append(None)
-            missing += 1
-            missing_images.append(error_info)
-        elif status == "invalid":
-            paths.append(None)
-            validation_failed += 1
-            validation_failures.append(error_info)
-        else:  # valid
-            paths.append(cache_file)
-
-    if missing > 0:
-        print(f"⚠️  Warning: {missing} images not found in cache")
-        print(f"   Missing images:")
-        for miss in missing_images[:10]:  # Show first 10
-            print(f"     - {miss['name']} (ID: {miss['scryfall_id']})")
-            print(f"       File: {miss['file']}")
-        if len(missing_images) > 10:
-            print(f"     ... and {len(missing_images) - 10} more")
-        print(f"   Run download_images.py again to cache missing images")
-
-    if validation_failed > 0:
-        print(f"⚠️  Warning: {validation_failed} images failed validation")
-        print(f"   These corrupted/invalid files will be excluded from the index:")
-        for failure in validation_failures[:10]:  # Show first 10
-            print(f"     - {failure['file']}: {failure['reason']} ({failure['name']})")
-        if len(validation_failures) > 10:
-            print(f"     ... and {len(validation_failures) - 10} more")
-
-    valid_count = len([p for p in paths if p is not None])
-    if valid_count == 0:
-        raise SystemExit("ERROR: No valid images to embed. Cannot create FAISS index from zero vectors.")
-
-    # Load + embed with parallel image loading (M2 Max optimization)
-    print(f"Initializing CLIP model...")
-    embedder = Embedder(device=device)
-    print(f"Using device: {embedder.device}")
-    embedding_dim = embedder.embedding_dim
-    vecs = np.zeros((len(records), embedding_dim), dtype="float32")
-    good = np.zeros((len(records),), dtype=bool)
-
-    # Use moderate parallelism with batch-by-batch processing for best speed/memory balance
-    load_workers = max(1, min(4, cpu_count()))  # 4 workers is the sweet spot
-    print(f"Using {load_workers} workers, processing {batch_size} images per batch")
-
-    prefetch_batches = 2
-    prefetch_limit = max(load_workers, min(valid_count, batch_size * prefetch_batches))
-    embed_batches = 0
-    batch_imgs: List = []
-    batch_idx: List[int] = []
-
-    with ThreadPoolExecutor(max_workers=load_workers) as executor:
-        path_iter = iter(enumerate(paths))
-        pending = {}
-
-        with tqdm(total=len(paths), desc="Embedding images", unit="img") as pbar:
-            def refill_pending():
-                while len(pending) < prefetch_limit:
-                    try:
-                        idx, path = next(path_iter)
-                    except StopIteration:
-                        break
-                    if path is None:
-                        pbar.update(1)
-                        continue
-                    future = executor.submit(_load_image_worker, (idx, path, target_size, enhance_contrast))
-                    pending[future] = None
-
-            refill_pending()
-
-            while pending:
-                done, _ = wait(list(pending.keys()), return_when=FIRST_COMPLETED)
-                for fut in done:
-                    idx, img = fut.result()
-                    del pending[fut]
-                    if img is not None:
-                        batch_idx.append(idx)
-                        batch_imgs.append(img)
-                    pbar.update(1)
-
-                    if len(batch_idx) == batch_size:
-                        Z = embedder.encode_images(batch_imgs)
-                        for local, global_i in enumerate(batch_idx):
-                            if local < Z.shape[0]:
-                                vecs[global_i] = Z[local]
-                                good[global_i] = True
-                        del Z
-                        batch_imgs.clear()
-                        batch_idx.clear()
-                        embed_batches += 1
-                        if embed_batches % 10 == 0:
-                            gc.collect()
-
-                refill_pending()
-
-    if batch_imgs:
-        Z = embedder.encode_images(batch_imgs)
-        for local, global_i in enumerate(batch_idx):
-            if local < Z.shape[0]:
-                vecs[global_i] = Z[local]
-                good[global_i] = True
-
-    kept = np.where(good)[0]
-    X = vecs[kept]
-    meta = [records[i] for i in kept]
-    print(f"Embedded {X.shape[0]:,} / {len(records):,} faces")
-
-    # Verify vector normalization before indexing
-    if X.shape[0] > 0:
-        norms = np.linalg.norm(X, axis=1)
-        zero_mask = norms == 0
-        zero_count = int(np.sum(zero_mask))
-        if zero_count > 0:
-            print(f"WARNING: {zero_count} zero-norm vectors found. Forcing norm to 1.0 to avoid division by zero.")
-            norms = norms.copy()
-            norms[zero_mask] = 1.0
-        if not np.allclose(norms, 1.0, atol=1e-5):
-            print(f"WARNING: Vectors not properly normalized. Norms range: [{norms.min():.6f}, {norms.max():.6f}]")
-            print("Normalizing vectors now...")
-            X = X / norms[:, np.newaxis]
+    missing, entries = [], []
+    for index, record in enumerate(records):
+        path = cache_dir / safe_image_filename(record["image_url"])
+        if path.exists() and path.stat().st_size > 0:
+            entries.append((index, path))
         else:
-            print(f"✓ Vector normalization verified (norms within 1.0 ± 1e-5)")
+            missing.append(index)
 
-    # Save embeddings for browser export / fallback searchers
-    np.save(out_dir / "mtg_embeddings.npy", X)
-    print(f"Saved raw embeddings to {out_dir/'mtg_embeddings.npy'}")
+    if embedder is None:
+        print("Initializing CLIP model...")
+        embedder = Embedder(device=device)
+    print(f"Using device: {embedder.device}")
 
-    # Build FAISS index with HNSW for speed (vectors already L2-normalized)
-    # Use METRIC_INNER_PRODUCT for cosine similarity with normalized vectors
-    d = X.shape[1]
-    print(f"Building HNSW index with M={hnsw_m}, efConstruction={hnsw_ef_construction}...")
-    hnsw_index = faiss.IndexHNSWFlat(d, hnsw_m, faiss.METRIC_INNER_PRODUCT)
-    hnsw_index.hnsw.efConstruction = hnsw_ef_construction
-    index = faiss.IndexIDMap(hnsw_index)
-    index.add_with_ids(X, np.arange(X.shape[0]).astype("int64"))
-    faiss.write_index(index, str(out_dir / "mtg_cards.faiss"))
-    print(f"Saved HNSW index (M={hnsw_m}, efConstruction={hnsw_ef_construction}, METRIC_INNER_PRODUCT) to {out_dir/'mtg_cards.faiss'}")
+    vectors = np.zeros((len(records), embedder.embedding_dim), dtype="float32")
+    input_hashes: dict[int, str] = {}
+    invalid: list[int] = []
+    workers = max(1, min(8, os.cpu_count() or 1))
+    with tqdm(total=len(entries), desc="Embedding images", unit="img") as progress:
+        for loaded in _iter_loaded_batches(entries, batch_size, workers):
+            good = [(index, image, digest) for index, image, digest in loaded if image is not None]
+            invalid.extend(index for index, image, _ in loaded if image is None)
+            encoded = embedder.encode_images([image for _, image, _ in good])
+            for row, (index, _, digest) in enumerate(good):
+                vectors[index] = encoded[row]
+                input_hashes[index] = digest
+            progress.update(len(loaded))
 
-    # Save metadata line-by-line (easy to stream later)
-    meta_path = out_dir / "mtg_meta.jsonl"
-    with open(meta_path, "w", encoding="utf-8") as f:
-        for m in meta:
-            f.write(json.dumps(m, ensure_ascii=False) + "\n")
-    print(f"Saved metadata for {len(meta)} vectors to {meta_path}")
+    describe = lambda i: f"{records[i].get('name')} ({records[i].get('scryfall_id')}) {records[i]['image_url']}"
+    _report("Images missing from cache (rerun download_images.py)", missing, describe)
+    _report("Images that failed to decode (delete them and rerun download_images.py)", invalid, describe)
 
-    # Generate build manifest
-    build_duration = time.time() - build_start_time
+    failed = len(missing) + len(invalid)
+    coverage = (len(records) - failed) / len(records)
+    if coverage < min_coverage:
+        raise SystemExit(
+            f"ERROR: Only {coverage:.2%} of faces embedded; at least {min_coverage:.2%} required. "
+            "Nothing was written."
+        )
+
+    kept, ambiguous, duplicates = _select_unique_images(records, input_hashes)
+    if not kept:
+        raise SystemExit("ERROR: No usable images to embed.")
+    X = vectors[kept]
+    meta = [records[i] for i in kept]
+    norms = np.linalg.norm(X, axis=1)
+    if not np.isfinite(X).all() or np.any(norms == 0):
+        raise SystemExit("ERROR: Embedder produced non-finite or zero vectors.")
+    X = (X / norms[:, np.newaxis]).astype("float32")
+    print(f"Embedded {X.shape[0]:,} unique images ({ambiguous:,} ambiguous and {duplicates:,} duplicate rows dropped)")
+
+    parameters = {
+        "kind": kind,
+        "limit": limit,
+        "target_size": DEFAULT_TARGET_SIZE,
+        "contrast": DEFAULT_CONTRAST,
+        "model_name": PYTHON_MODEL_NAME,
+        "python_clip_commit": PYTHON_CLIP_COMMIT,
+        "record_selection_version": RECORD_SELECTION_VERSION,
+        "min_coverage": min_coverage,
+    }
+    fingerprint = json.dumps(
+        {
+            "bulk_sha256": bulk_snapshot["sha256"],
+            "parameters": parameters,
+            # Different devices or library versions give slightly different vectors.
+            "device": embedder.device,
+            "runtime": embedder.runtime,
+            "faces": [m["face_id"] for m in meta],
+        },
+        sort_keys=True,
+    ).encode("utf-8")
+    dataset_id = f"scryfall-{kind}-{hashlib.sha256(fingerprint).hexdigest()[:16]}"
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Outputs are replaced one by one; drop the old manifest first so a failure
+    # part-way leaves an unusable build rather than one that looks complete.
+    (out_dir / "build_manifest.json").unlink(missing_ok=True)
+    npy_buffer = io.BytesIO()
+    np.save(npy_buffer, X)
+    outputs = {
+        "embeddings": _write_output(out_dir / "mtg_embeddings.npy", npy_buffer.getvalue()),
+        "metadata": _write_output(
+            out_dir / "mtg_meta.jsonl",
+            "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in meta).encode("utf-8"),
+        ),
+    }
+    if write_faiss:
+        faiss_path = out_dir / "mtg_cards.faiss"
+        _write_faiss_index(X, faiss_path, hnsw_m, hnsw_ef_construction)
+        outputs["faiss_index"] = {"file": faiss_path.name, "bytes": faiss_path.stat().st_size}
+
     manifest = {
-        "version": "2.0",
+        "version": "2.1",
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "dataset_id": bulk_snapshot["dataset_id"],
+        "dataset_id": dataset_id,
         "scryfall_snapshot": bulk_snapshot,
-        "build_duration_seconds": round(build_duration, 2),
+        "build_duration_seconds": round(time.time() - build_start_time, 2),
         "parameters": {
-            "kind": kind,
+            **parameters,
             "batch_size": batch_size,
-            "target_size": target_size,
             "hnsw_m": hnsw_m,
             "hnsw_ef_construction": hnsw_ef_construction,
-            "validate_cache": validate_cache,
-            "enhance_contrast": enhance_contrast,
             "device": embedder.device,
-            "model_name": PYTHON_MODEL_NAME,
-            "python_clip_commit": PYTHON_CLIP_COMMIT,
         },
+        "runtime": embedder.runtime,
         "statistics": {
             "total_records": len(records),
-            "missing_from_cache": missing,
-            "validation_failures": validation_failed if validate_cache else 0,
-            "successfully_embedded": X.shape[0],
-            "failed_or_missing": len(records) - X.shape[0],
-            "success_rate_percent": round((X.shape[0] / len(records)) * 100, 2) if len(records) > 0 else 0
+            "missing_from_cache": len(missing),
+            "decode_failures": len(invalid),
+            "coverage": round(coverage, 6),
+            "ambiguous_images_dropped": ambiguous,
+            "duplicate_images_dropped": duplicates,
+            "embedded_vectors": int(X.shape[0]),
         },
-        "outputs": {
-            "embeddings": "mtg_embeddings.npy",
-            "faiss_index": "mtg_cards.faiss",
-            "metadata": "mtg_meta.jsonl"
-        }
+        "outputs": outputs,
     }
+    _write_output(out_dir / "build_manifest.json", json.dumps(manifest, indent=2).encode("utf-8"))
 
-    manifest_path = out_dir / "build_manifest.json"
-    with open(manifest_path, "w") as f:
-        json.dump(manifest, f, indent=2)
-    print(f"Saved build manifest to {manifest_path}")
-
-    print(f"\n=== Build Summary ===")
-    print(f"Total records: {len(records):,}")
-    print(f"Missing from cache: {missing:,}")
-    if validate_cache:
-        print(f"Validation failures: {validation_failed:,}")
-    print(f"Successfully embedded: {X.shape[0]:,}")
-    print(f"Failed/missing: {len(records) - X.shape[0]:,} ({safe_percentage(len(records) - X.shape[0], len(records))})")
-    print(f"Success rate: {safe_percentage(X.shape[0], len(records))}")
-    if 'zero_count' in locals() and zero_count > 0:
-        print(f"Zero-norm vectors: {zero_count:,}")
-    print(f"\nOutput directory: {out_dir}")
-    print(f"  - mtg_embeddings.npy: {X.shape[0]:,} vectors")
-    print(f"  - mtg_cards.faiss: HNSW index")
-    print(f"  - mtg_meta.jsonl: metadata")
-    print(f"\nNext step: Run export_for_browser.py to create browser assets")
+    if embedder.runtime.get("clip_commit") != PYTHON_CLIP_COMMIT:
+        print(
+            f"⚠️  Installed CLIP commit {embedder.runtime.get('clip_commit')} is not the pinned "
+            f"{PYTHON_CLIP_COMMIT}; validation will reject this build. Recreate the Conda env."
+        )
+    print("\n=== Build Summary ===")
+    print(f"Faces: {len(records):,}  coverage: {safe_percentage(len(records) - failed, len(records))}")
+    print(f"Vectors: {X.shape[0]:,}  dataset: {dataset_id}")
+    print(f"Output directory: {out_dir}\nNext step: make export")
+    return manifest
 
 
 def main():
-    ap = argparse.ArgumentParser(
-        description="Build FAISS index from cached images (Step 2 of 2)"
-    )
+    ap = argparse.ArgumentParser(description="Embed cached images (Step 2 of 2)")
     ap.add_argument("--kind", default=DEFAULT_BULK_KIND,
                     choices=["unique_artwork", "default_cards", "all_cards"],
                     help="Which Scryfall bulk to use.")
-    ap.add_argument("--out", default="index_out",
-                    help="Directory to write index + metadata.")
-    ap.add_argument("--cache", default="image_cache",
-                    help="Directory with cached images.")
+    ap.add_argument("--out", default="index_out", help="Directory to write index + metadata.")
+    ap.add_argument("--cache", default="image_cache", help="Directory with cached images.")
     ap.add_argument("--bulk-dir", default="bulk_data",
                     help="Directory containing the persisted Scryfall bulk snapshot.")
     ap.add_argument("--limit", type=int, default=None,
-                    help="Limit number of faces (for testing).")
-    ap.add_argument("--batch", type=int, default=256,
-                    help="Embedding batch size (default: 256, optimized for M2 Max with 64GB RAM).")
-    ap.add_argument("--size", type=int, default=DEFAULT_TARGET_SIZE,
-                    help="Square resize for images before CLIP preprocess (224px for ViT-B/32@224px).")
-    ap.add_argument("--validate-cache", dest="validate_cache", action="store_true", default=True,
-                    help="Validate cached images before embedding (default: enabled).")
-    ap.add_argument("--no-validate-cache", dest="validate_cache", action="store_false",
-                    help="Skip image validation (faster but may include corrupted images).")
-    ap.add_argument("--hnsw-m", type=int, default=32,
-                    help="HNSW M parameter (connectivity, default: 32). Higher = better recall, slower build.")
+                    help="Limit number of faces (diagnostic only; such builds cannot be published).")
+    ap.add_argument("--batch", type=int, default=256, help="Embedding batch size (default: 256).")
+    ap.add_argument("--hnsw-m", type=int, default=32, help="HNSW M for the diagnostic FAISS index.")
     ap.add_argument("--hnsw-ef-construction", type=int, default=200,
-                    help="HNSW efConstruction parameter (build accuracy, default: 200). Higher = better quality, slower build.")
-    ap.add_argument("--contrast", type=float, default=DEFAULT_CONTRAST,
-                    help="Contrast enhancement factor (default: 1.5 recommended for blurry cards). Use 1.0 for no enhancement, 1.2 for 20%% boost.")
+                    help="HNSW efConstruction for the diagnostic FAISS index.")
+    ap.add_argument("--min-coverage", type=float, default=MIN_COVERAGE,
+                    help=f"Minimum fraction of faces that must embed (default: {MIN_COVERAGE}).")
     ap.add_argument("--device", choices=["cpu", "cuda", "mps"], default=None,
                     help="Embedding device. Auto-detected when omitted.")
     args = ap.parse_args()
-
-    # Validate CLI arguments
     validate_args(args)
 
     build_embeddings_from_cache(
@@ -441,12 +375,10 @@ def main():
         bulk_dir=Path(args.bulk_dir),
         limit=args.limit,
         batch_size=args.batch,
-        target_size=args.size,
-        validate_cache=args.validate_cache,
         hnsw_m=args.hnsw_m,
         hnsw_ef_construction=args.hnsw_ef_construction,
-        enhance_contrast=args.contrast,
         device=args.device,
+        min_coverage=args.min_coverage,
     )
 
 

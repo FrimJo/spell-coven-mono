@@ -48,12 +48,12 @@ def atomic_write(target_path: Path, data: bytes) -> bool:
         os.replace(temp_path, target_path)
         return True
     
-    except (OSError, IOError) as e:
+    except OSError:
         # Clean up temp file if it exists
         if temp_path.exists():
             try:
                 temp_path.unlink()
-            except:
+            except OSError:
                 pass
         return False
 
@@ -96,37 +96,11 @@ def atomic_write_stream(target_path: Path, stream: BinaryIO, chunk_size: int = 1
         os.replace(temp_path, target_path)
         return True
     
-    except (OSError, IOError) as e:
+    except OSError:
         # Clean up temp file if it exists
         if temp_path.exists():
             try:
                 temp_path.unlink()
-            except:
+            except OSError:
                 pass
         return False
-
-
-def cleanup_partial_files(directory: Path) -> int:
-    """
-    Remove all .part files from a directory.
-    
-    Useful for cleaning up after interrupted downloads.
-    
-    Args:
-        directory: Directory to clean
-    
-    Returns:
-        Number of .part files removed
-    """
-    if not directory.exists():
-        return 0
-    
-    count = 0
-    for part_file in directory.glob("*.part"):
-        try:
-            part_file.unlink()
-            count += 1
-        except:
-            pass
-    
-    return count

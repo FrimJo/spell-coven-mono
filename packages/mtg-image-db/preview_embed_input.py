@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 Preview how a single card image is processed before embedding.
-This mirrors the preprocessing in build_embeddings.py (contrast, pad-to-square, resize).
+Uses the canonical preprocessing (contrast, pad-to-square, resize).
 """
 import argparse
 from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
 
-from constants import DEFAULT_CONTRAST
+from constants import DEFAULT_CONTRAST, DEFAULT_TARGET_SIZE
 from preprocessing import preprocess_image
 
 
@@ -26,8 +26,8 @@ def main() -> None:
     ap.add_argument(
         "--size",
         type=int,
-        default=224,
-        help="Square resize size (default: 224).",
+        default=DEFAULT_TARGET_SIZE,
+        help=f"Square resize size (default: {DEFAULT_TARGET_SIZE}).",
     )
     ap.add_argument(
         "--contrast",

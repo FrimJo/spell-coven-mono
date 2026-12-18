@@ -1,7 +1,7 @@
 name: MTG Embeddings Rebuild
 
 on:
-  # schedule disabled: image cache too large for hosted runners
+  # Schedule disabled: the image cache is too large for hosted runners.
   # schedule:
   #   - cron: '0 5 * * *'
   workflow_dispatch:
@@ -11,16 +11,12 @@ on:
         type: boolean
         default: false
       channel:
-        description: 'Upload to channel (latest-dev or latest-prod)'
+        description: 'Channel to point at the published dataset'
         type: choice
         options:
           - latest-dev
           - latest-prod
         default: latest-dev
-      snapshot:
-        description: 'Also upload immutable snapshot'
-        type: boolean
-        default: true
 
 concurrency:
   group: mtg-embeddings
@@ -33,22 +29,33 @@ jobs:
       run:
         working-directory: packages/mtg-image-db
     env:
-      VITE_BLOB_STORAGE_URL: ${{ secrets.VITE_BLOB_STORAGE_URL }}
       BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-      # Contrast factor for embedding build (written to build_manifest.json)
-      CONTRAST_FACTOR: '1.5'
+      PYTHON: micromamba run -n mtg-faiss-cpu python
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # Publishing is gated on the benchmark; fail before hours of downloading and embedding.
+      - name: Require the approved benchmark corpus
+        run: |
+          if [ ! -f benchmarks/camera/manifest.json ]; then
+            echo "::error::benchmarks/camera/manifest.json is missing; see benchmarks/camera/README.md"
+            exit 1
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.8'
 
-      - name: Install root dependencies
-        run: |
-          bun install --frozen-lockfile
+      # This package is excluded from the root workspace and has its own lockfile.
+      - name: Install package dependencies
+        run: bun install --frozen-lockfile
 
       - name: Set up micromamba (CPU)
         uses: mamba-org/setup-micromamba@v1
@@ -60,33 +67,31 @@ jobs:
       - name: Fetch Scryfall bulk updated_at
         id: scryfall
         run: |
-          python - <<'PY'
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, urllib.request
-          data = json.loads(urllib.request.urlopen("https://api.scryfall.com/bulk-data").read())
+          request = urllib.request.Request(
+              "https://api.scryfall.com/bulk-data",
+              headers={"User-Agent": "MTG-Image-DB-CI/1.0", "Accept": "application/json"},
+          )
+          data = json.loads(urllib.request.urlopen(request).read())
           item = next(i for i in data["data"] if i["type"] == "unique_artwork")
           print(f"updated_at={item['updated_at']}")
-          PY >> "$GITHUB_OUTPUT"
+          PY
 
       - name: Restore last updated_at cache
-        id: restore-updated-at
         uses: actions/cache/restore@v4
         with:
-          path: packages/mtg-image-db/.cache
-          key: scryfall-updated-at-${{ steps.scryfall.outputs.updated_at }}
+          path: packages/mtg-image-db/.cache/scryfall_updated_at.txt
+          key: scryfall-updated-at-${{ inputs.channel }}-${{ steps.scryfall.outputs.updated_at }}
           restore-keys: |
-            scryfall-updated-at-
+            scryfall-updated-at-${{ inputs.channel }}-
 
       - name: Decide whether to rebuild
         run: |
           mkdir -p .cache
-          if [ -f .cache/scryfall_updated_at.txt ]; then
-            LAST="$(cat .cache/scryfall_updated_at.txt)"
-          else
-            LAST=""
-          fi
+          LAST="$(cat .cache/scryfall_updated_at.txt 2>/dev/null || true)"
           CURRENT="${{ steps.scryfall.outputs.updated_at }}"
-          FORCE="${{ inputs.force || 'false' }}"
-          if [ "$LAST" = "$CURRENT" ] && [ "$FORCE" != "true" ]; then
+          if [ "$LAST" = "$CURRENT" ] && [ "${{ inputs.force }}" != "true" ]; then
             echo "SHOULD_BUILD=false" >> "$GITHUB_ENV"
             echo "No changes detected (updated_at=$CURRENT)."
           else
@@ -94,50 +99,36 @@ jobs:
             echo "Rebuild required (last=$LAST, current=$CURRENT)."
           fi
 
-      - name: Download missing images
+      - name: Fetch snapshot and download images
         if: env.SHOULD_BUILD == 'true'
-        run: |
-          micromamba run -n mtg-faiss-cpu python download_images.py --kind unique_artwork --cache image_cache
+        run: make refresh PYTHON="$PYTHON"
 
       - name: Build embeddings
         if: env.SHOULD_BUILD == 'true'
-        run: |
-          micromamba run -n mtg-faiss-cpu python build_embeddings.py \
-            --kind unique_artwork \
-            --out index_out \
-            --cache image_cache \
-            --contrast "${CONTRAST_FACTOR}" \
-            --size 224
+        run: make embed PYTHON="$PYTHON"
 
-      - name: Export for browser
+      - name: Export and validate browser artifacts
+        if: env.SHOULD_BUILD == 'true'
+        run: make export validate PYTHON="$PYTHON"
+
+      - name: Benchmark through the browser pipeline
+        if: env.SHOULD_BUILD == 'true'
+        run: make benchmark
+
+      - name: Publish to Vercel Blob
+        if: env.SHOULD_BUILD == 'true'
+        run: node scripts/deploy_to_blob.mjs --channel "${{ inputs.channel }}" --input-dir index_out
+
+      # Record the snapshot actually published, which may be newer than the check above.
+      - name: Record published updated_at
         if: env.SHOULD_BUILD == 'true'
         run: |
-          micromamba run -n mtg-faiss-cpu python export_for_browser.py \
-            --input-dir index_out \
-            --output-dir index_out
-
-      - name: Deploy to Vercel Blob (snapshot + channel)
-        if: env.SHOULD_BUILD == 'true'
-        run: |
-          CHANNEL="${{ inputs.channel || 'latest-dev' }}"
-          SNAPSHOT="${{ inputs.snapshot || 'true' }}"
-          SNAPSHOT_FLAG=""
-          if [ "$SNAPSHOT" = "true" ]; then
-            SNAPSHOT_FLAG="--snapshot"
-          fi
-          node scripts/deploy_to_blob.mjs \
-            --channel "$CHANNEL" \
-            $SNAPSHOT_FLAG \
-            --input-dir index_out
-
-      - name: Save updated_at cache
-        if: env.SHOULD_BUILD == 'true'
-        run: |
-          echo "${{ steps.scryfall.outputs.updated_at }}" > .cache/scryfall_updated_at.txt
+          python3 -c "import json; print(json.load(open('bulk_data/unique_artwork.snapshot.json'))['scryfall_updated_at'])" \
+            > .cache/scryfall_updated_at.txt
 
       - name: Cache updated_at value
         if: env.SHOULD_BUILD == 'true'
         uses: actions/cache/save@v4
         with:
-          path: packages/mtg-image-db/.cache
-          key: scryfall-updated-at-${{ steps.scryfall.outputs.updated_at }}
+          path: packages/mtg-image-db/.cache/scryfall_updated_at.txt
+          key: scryfall-updated-at-${{ inputs.channel }}-${{ steps.scryfall.outputs.updated_at }}

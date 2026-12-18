@@ -8,6 +8,7 @@ dependencies:
   - python=3.10
   - pip=24.2
   - pytorch=2.4.1
+  - torchvision=0.19.1
   - pytorch-cuda=12.1
   - faiss-gpu=1.7.4
   - pip:

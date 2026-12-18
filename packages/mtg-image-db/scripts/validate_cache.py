@@ -39,13 +39,13 @@ def main():
     results = validate_cache_directory(cache_dir)
     
     # Display results
-    print(f"\nValidation Results:")
+    print("\nValidation Results:")
     print(f"  Total images: {results['total']:,}")
     print(f"  Valid images: {results['valid']:,}")
     print(f"  Invalid images: {results['invalid']:,}")
     
     if results['invalid'] > 0:
-        print(f"\nInvalid files:")
+        print("\nInvalid files:")
         for failure in results['failures']:
             print(f"  - {failure['path']}: {failure['reason']}")
     
@@ -77,7 +77,7 @@ def main():
             print("   Run with --fix to remove corrupted files")
         sys.exit(1)
     else:
-        print(f"\n✓ All images are valid!")
+        print("\n✓ All images are valid!")
         sys.exit(0)
 
 

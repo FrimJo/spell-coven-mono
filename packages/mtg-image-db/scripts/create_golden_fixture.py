@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from build_embeddings import Embedder, load_image_rgb
-from constants import DEFAULT_CONTRAST, DEFAULT_TARGET_SIZE
+from build_embeddings import Embedder
+from preprocessing import load_preprocessed_image
 
 
 def main() -> None:
@@ -19,7 +19,7 @@ def main() -> None:
     args = parser.parse_args()
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    image = load_image_rgb(Path(args.image), DEFAULT_TARGET_SIZE, DEFAULT_CONTRAST)
+    image = load_preprocessed_image(Path(args.image))
     if image is None:
         raise SystemExit(f"Unable to read {args.image}")
     image.save(output_dir / "input.png")

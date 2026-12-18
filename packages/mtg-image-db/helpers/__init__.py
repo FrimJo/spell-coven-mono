@@ -10,7 +10,7 @@ This package provides utilities for:
 from .session import DownloadSession
 from .validation import validate_image, validate_cache_directory
 from .cli_validation import validate_args, safe_percentage
-from .atomic_io import atomic_write, atomic_write_stream, cleanup_partial_files
+from .atomic_io import atomic_write, atomic_write_stream
 
 __all__ = [
     "DownloadSession",
@@ -20,5 +20,4 @@ __all__ = [
     "safe_percentage",
     "atomic_write",
     "atomic_write_stream",
-    "cleanup_partial_files",
 ]

@@ -7,3 +7,4 @@ index_out_v2/
 __pycache__/
 .cache/
 *.backup
+processed_preview.jpg

@@ -11,4 +11,4 @@ Create `manifest.json` beside the images:
 }
 ```
 
-The benchmark blocks publication below 80% top-1 or 95% top-5 identity accuracy.
+`make benchmark` runs every crop through the browser pipeline (`scripts/browser_pipeline.mjs`) and blocks publication below 80% top-1 or 95% top-5 identity accuracy. Results record a fingerprint of this manifest and every image, plus the rank and top-5 candidates of each miss.

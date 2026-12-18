@@ -15,12 +15,14 @@ from constants import (
     DEFAULT_CONTRAST,
     DEFAULT_TARGET_SIZE,
     EMBEDDING_DIMENSION,
+    IMAGE_URL_TEMPLATE,
+    MIN_COVERAGE,
     PYTHON_CLIP_COMMIT,
     PYTHON_MODEL_NAME,
     QUANTIZATION_SCALE,
     SCHEMA_VERSION,
 )
-from export_for_browser import sha256_file
+from export_for_browser import PRINTING_IDENTITY_PREFIX, sha256_file
 
 
 class ArtifactValidationError(ValueError):
@@ -44,6 +46,17 @@ def validate_artifacts(directory: Path, validate_source: bool = True) -> dict:
     _require(source.get("bulk_kind") == DEFAULT_BULK_KIND, "Browser datasets must use unique_artwork")
     _require(isinstance(source.get("bulk_sha256"), str) and len(source["bulk_sha256"]) == 64, "Invalid bulk snapshot hash")
     _require(bool(source.get("bulk_download_uri")) and bool(source.get("bulk_updated_at")), "Incomplete bulk snapshot provenance")
+    coverage = manifest.get("coverage", {})
+    _require("limit" in coverage and coverage["limit"] is None, "Limited diagnostic builds cannot be published")
+    _require(
+        isinstance(coverage.get("coverage"), (int, float)) and coverage["coverage"] >= MIN_COVERAGE,
+        f"Build coverage is below {MIN_COVERAGE:.0%}",
+    )
+    _require(
+        manifest.get("runtime", {}).get("clip_commit") == PYTHON_CLIP_COMMIT,
+        "Embeddings were not produced by the pinned CLIP commit; recreate the Conda environment and rebuild",
+    )
+    _require(manifest.get("urls", {}).get("image") == IMAGE_URL_TEMPLATE, "Unexpected image URL template")
     model = manifest.get("model", {})
     _require(model.get("python_name") == PYTHON_MODEL_NAME, "Unexpected Python model")
     _require(model.get("python_clip_commit") == PYTHON_CLIP_COMMIT, "Unexpected Python CLIP revision")
@@ -104,20 +117,23 @@ def validate_artifacts(directory: Path, validate_source: bool = True) -> dict:
     identity_count = len(identities.get("ids", []))
     _require(identity_count > 0, "Metadata contains no identities")
     _require(len(set(identities["ids"])) == identity_count, "Identity IDs must be unique")
-    for key in ("oracle_ids", "card_names"):
-        _require(len(identities.get(key, [])) == identity_count, f"Identity column length mismatch: {key}")
+    _require(len(identities.get("card_names", [])) == identity_count, "Identity column length mismatch: card_names")
     records = metadata.get("records", {})
-    for key in ("identity_indexes", "scryfall_ids", "face_names", "face_indexes", "image_urls", "scryfall_uris"):
+    for key in ("identity_indexes", "scryfall_ids", "face_names", "face_indexes", "image_versions"):
         _require(len(records.get(key, [])) == count, f"Record column length mismatch: {key}")
     identity_indexes = records["identity_indexes"]
     _require(all(isinstance(index, int) and 0 <= index < identity_count for index in identity_indexes), "Invalid identity index")
     _require(all(isinstance(value, str) and value for value in identities["card_names"]), "Invalid card name")
-    _require(all(value is None or isinstance(value, str) for value in identities["oracle_ids"]), "Invalid Oracle ID")
+    _require(all(isinstance(value, str) and value for value in identities["ids"]), "Invalid identity ID")
+    _require(
+        all(not value.startswith(PRINTING_IDENTITY_PREFIX) or len(value) > len(PRINTING_IDENTITY_PREFIX)
+            for value in identities["ids"]),
+        "Invalid printing identity",
+    )
     _require(all(isinstance(value, str) and value for value in records["scryfall_ids"]), "Invalid Scryfall ID")
     _require(all(isinstance(value, str) and value for value in records["face_names"]), "Invalid face name")
     _require(all(isinstance(value, int) and value >= 0 for value in records["face_indexes"]), "Invalid face index")
-    _require(all(isinstance(value, str) and value for value in records["image_urls"]), "Invalid image URL")
-    _require(all(isinstance(value, str) and value for value in records["scryfall_uris"]), "Invalid Scryfall URI")
+    _require(all(isinstance(value, int) and value > 0 for value in records["image_versions"]), "Invalid image version")
 
     source_path = directory / "mtg_embeddings.npy"
     if validate_source and source_path.exists():

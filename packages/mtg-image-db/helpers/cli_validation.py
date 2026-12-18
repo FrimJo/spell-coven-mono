@@ -15,11 +15,10 @@ def validate_args(args: Any) -> None:
     Checks:
     - limit >= 0 (if specified)
     - batch >= 1
-    - size >= 64
     - workers between 1 and 128
     - hnsw_m between 4 and 128
     - hnsw_ef_construction >= hnsw_m
-    - checkpoint_frequency >= 100 or 0 (disabled)
+    - min_coverage in (0, 1]
     
     Args:
         args: argparse.Namespace object with parsed arguments
@@ -38,11 +37,6 @@ def validate_args(args: Any) -> None:
     if hasattr(args, "batch") and args.batch is not None:
         if args.batch < 1:
             errors.append("--batch must be >= 1")
-    
-    # Validate image size
-    if hasattr(args, "size") and args.size is not None:
-        if args.size < 64:
-            errors.append("--size must be >= 64 (minimum for CLIP preprocessing)")
     
     # Validate worker count
     if hasattr(args, "workers") and args.workers is not None:
@@ -64,13 +58,11 @@ def validate_args(args: Any) -> None:
             if args.hnsw_ef_construction < args.hnsw_m:
                 errors.append(f"--hnsw-ef-construction ({args.hnsw_ef_construction}) must be >= --hnsw-m ({args.hnsw_m})")
     
-    # Validate checkpoint frequency
-    if hasattr(args, "checkpoint_frequency") and args.checkpoint_frequency is not None:
-        if args.checkpoint_frequency < 0:
-            errors.append("--checkpoint-frequency must be >= 0 (0 disables checkpointing)")
-        elif args.checkpoint_frequency > 0 and args.checkpoint_frequency < 100:
-            errors.append("--checkpoint-frequency must be >= 100 or 0 to disable")
-    
+    # Validate coverage threshold
+    if hasattr(args, "min_coverage") and args.min_coverage is not None:
+        if not 0 < args.min_coverage <= 1:
+            errors.append("--min-coverage must be in (0, 1]")
+
     # Validate timeout values
     if hasattr(args, "timeout_connect") and args.timeout_connect is not None:
         if args.timeout_connect < 1:

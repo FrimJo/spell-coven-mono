@@ -1,19 +1,33 @@
 #!/usr/bin/env node
-import { execFileSync } from 'node:child_process'
+/**
+ * Publish a validated, benchmarked dataset to Vercel Blob, or point a channel
+ * at an already published one.
+ *
+ *   publish: node scripts/deploy_to_blob.mjs --channel latest-dev [--input-dir index_out] [--dry-run]
+ *   promote: node scripts/deploy_to_blob.mjs --channel latest-prod --promote v0123456789abcdef
+ *
+ * Snapshots live at datasets/<version>/ where version is derived from the
+ * manifest hash, so republishing the same build is a verified no-op and a
+ * retry after a partial upload only sends what is missing.
+ */
 import { createHash } from 'node:crypto'
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { put } from '@vercel/blob'
+import { BlobNotFoundError, head, put } from '@vercel/blob'
 import dotenv from 'dotenv'
 
-const DEPLOYABLE_ARTIFACTS = [
+const SNAPSHOT_ARTIFACTS = [
   'embeddings.i8bin',
   'embedding_norms.f32bin',
   'metadata.json',
-  'manifest.json',
 ]
 const CHANNELS = new Set(['latest-dev', 'latest-prod'])
+const VERSION_PATTERN = /^v[0-9a-f]{16}$/
+const IMMUTABLE_MAX_AGE = 365 * 24 * 60 * 60
+// Blob's minimum; the default (one month) would pin clients to an old release.
+const POINTER_MAX_AGE = 60
+const BENCHMARK_ENGINE = 'transformers.js'
 
 function parseArgs(argv) {
   const args = new Map()
@@ -32,19 +46,37 @@ function parseArgs(argv) {
 }
 
 function loadEnvFiles() {
-  const scriptDir = fileURLToPath(new URL('.', import.meta.url))
-  const rootDir = resolve(scriptDir, '..', '..', '..')
-  dotenv.config({ path: resolve(rootDir, '.env.development') })
+  const rootDir = resolve(
+    fileURLToPath(new URL('.', import.meta.url)),
+    '..',
+    '..',
+    '..',
+  )
+  dotenv.config({ path: resolve(rootDir, '.env.development'), quiet: true })
   dotenv.config({
     path: resolve(rootDir, '.env.development.local'),
     override: true,
+    quiet: true,
   })
 }
 
+function sha256Bytes(bytes) {
+  return createHash('sha256').update(bytes).digest('hex')
+}
+
 function sha256File(filePath) {
-  const hash = createHash('sha256')
-  hash.update(readFileSync(filePath))
-  return hash.digest('hex')
+  return sha256Bytes(readFileSync(filePath))
+}
+
+export function versionForManifest(manifestSha256) {
+  return `v${manifestSha256.slice(0, 16)}`
+}
+
+const snapshotPath = (version, fileName) => `datasets/${version}/${fileName}`
+
+function assertChannel(channel) {
+  if (!CHANNELS.has(channel))
+    throw new Error('--channel must be latest-dev or latest-prod')
 }
 
 function readValidatedInputs(inputDir) {
@@ -55,59 +87,43 @@ function readValidatedInputs(inputDir) {
   if (!existsSync(benchmarkPath))
     throw new Error('Missing benchmark_results.json; run make benchmark')
 
-  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  const manifestBytes = readFileSync(manifestPath)
+  const manifestSha256 = sha256Bytes(manifestBytes)
+  const manifest = JSON.parse(manifestBytes.toString('utf8'))
   const benchmark = JSON.parse(readFileSync(benchmarkPath, 'utf8'))
   if (manifest.schema_version !== 2)
     throw new Error('Only browser contract v2 can be deployed')
+  if (benchmark.engine !== BENCHMARK_ENGINE)
+    throw new Error(
+      `Benchmark must run through the browser pipeline (${BENCHMARK_ENGINE}); run make benchmark`,
+    )
   if (!benchmark.passed) throw new Error('Camera benchmark did not pass')
   if (benchmark.dataset_id !== manifest.dataset_id)
     throw new Error('Benchmark belongs to another dataset')
-  if (benchmark.manifest_sha256 !== sha256File(manifestPath)) {
+  if (benchmark.manifest_sha256 !== manifestSha256)
     throw new Error('Benchmark belongs to a different manifest revision')
-  }
-  const expectedManifestFiles = new Set(DEPLOYABLE_ARTIFACTS.slice(0, -1))
-  const declaredManifestFiles = new Set(
+
+  const declared = new Set(
     Object.values(manifest.artifacts ?? {}).map(
       (descriptor) => descriptor.file,
     ),
   )
   if (
-    expectedManifestFiles.size !== declaredManifestFiles.size ||
-    ![...expectedManifestFiles].every((fileName) =>
-      declaredManifestFiles.has(fileName),
-    )
+    declared.size !== SNAPSHOT_ARTIFACTS.length ||
+    !SNAPSHOT_ARTIFACTS.every((fileName) => declared.has(fileName))
   ) {
     throw new Error('Manifest does not declare the exact v2 artifact set')
   }
-
-  for (const fileName of DEPLOYABLE_ARTIFACTS) {
-    if (!existsSync(resolve(inputDir, fileName)))
-      throw new Error(`Missing deployable artifact: ${fileName}`)
-  }
-  for (const descriptor of Object.values(manifest.artifacts ?? {})) {
+  for (const descriptor of Object.values(manifest.artifacts)) {
     const filePath = resolve(inputDir, descriptor.file)
+    if (!existsSync(filePath))
+      throw new Error(`Missing deployable artifact: ${descriptor.file}`)
     if (statSync(filePath).size !== descriptor.bytes)
       throw new Error(`Byte mismatch: ${descriptor.file}`)
     if (sha256File(filePath) !== descriptor.sha256)
       throw new Error(`Hash mismatch: ${descriptor.file}`)
   }
-  return { manifest, manifestPath }
-}
-
-function computeVersion(manifestPath) {
-  const date = new Date().toISOString().slice(0, 10).replaceAll('-', '')
-  let gitSha = 'nogit'
-  try {
-    gitSha = execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
-      stdio: ['ignore', 'pipe', 'ignore'],
-    })
-      .toString()
-      .trim()
-  } catch {
-    // The dataset digest still makes the snapshot immutable outside a Git checkout.
-  }
-  const datasetDigest = sha256File(manifestPath).slice(0, 12)
-  return `v${date}-${gitSha}-${datasetDigest}`
+  return { manifest, manifestSha256 }
 }
 
 function contentType(fileName) {
@@ -116,130 +132,116 @@ function contentType(fileName) {
     : 'application/octet-stream'
 }
 
-async function uploadFile({
-  token,
-  pathname,
-  filePath,
-  allowOverwrite,
-  dryRun,
-  putImpl,
-}) {
+async function defaultHead(pathname, token) {
+  try {
+    return await head(pathname, { token })
+  } catch (error) {
+    if (error instanceof BlobNotFoundError) return null
+    throw error
+  }
+}
+
+async function fetchVerified(url, expected, fetchImpl) {
+  const response = await fetchImpl(url, { cache: 'no-store' })
+  if (!response.ok)
+    throw new Error(`Remote verification failed for ${url}: ${response.status}`)
+  const bytes = Buffer.from(await response.arrayBuffer())
+  if (
+    (expected.bytes !== undefined && bytes.length !== expected.bytes) ||
+    sha256Bytes(bytes) !== expected.sha256
+  ) {
+    throw new Error(`Remote artifact mismatch for ${expected.file}`)
+  }
+  return bytes
+}
+
+async function writePointer({ channel, pointer, token, putImpl, dryRun }) {
+  const pathname = `channels/${channel}.json`
   console.log(
-    `Upload ${filePath} (${(statSync(filePath).size / 1e6).toFixed(1)} MB) -> ${pathname}`,
+    `Update channel pointer -> ${pathname} (${pointer.datasetVersion})`,
   )
-  if (dryRun) return { url: `dry-run://${pathname}` }
-  return putImpl(pathname, createReadStream(filePath), {
+  if (dryRun) return
+  await putImpl(pathname, JSON.stringify(pointer), {
     access: 'public',
     addRandomSuffix: false,
-    allowOverwrite,
+    allowOverwrite: true,
+    cacheControlMaxAge: POINTER_MAX_AGE,
+    contentType: 'application/json',
     token,
-    contentType: contentType(filePath),
   })
-}
-
-async function hashResponse(response) {
-  const hash = createHash('sha256')
-  let bytes = 0
-  for await (const chunk of response.body) {
-    hash.update(chunk)
-    bytes += chunk.length
-  }
-  return { bytes, sha256: hash.digest('hex') }
-}
-
-async function verifyRemoteArtifact(url, descriptor, fetchImpl) {
-  const response = await fetchImpl(url, { cache: 'no-store' })
-  if (!response.ok || !response.body)
-    throw new Error(`Remote verification failed for ${url}: ${response.status}`)
-  const actual = await hashResponse(response)
-  if (
-    actual.bytes !== descriptor.bytes ||
-    actual.sha256 !== descriptor.sha256
-  ) {
-    throw new Error(`Remote artifact mismatch for ${descriptor.file}`)
-  }
 }
 
 export async function publishDataset({
   inputDir,
   channel,
   dryRun = false,
-  requestedVersion,
   token,
   putImpl = put,
+  headImpl = (pathname) => defaultHead(pathname, token),
   fetchImpl = fetch,
 }) {
-  if (!CHANNELS.has(channel))
-    throw new Error('--channel must be latest-dev or latest-prod')
-
-  const { manifest, manifestPath } = readValidatedInputs(inputDir)
-  const version = requestedVersion || computeVersion(manifestPath)
-  const expectedPrefix = /^v\d{8}-(?:[0-9a-f]+|nogit)-[0-9a-f]{12}$/
-  if (!expectedPrefix.test(version))
-    throw new Error(
-      'Snapshot version must be vYYYYMMDD-<git-sha>-<dataset-digest>',
-    )
-  const requiredDigest = sha256File(manifestPath).slice(0, 12)
-  if (!version.endsWith(`-${requiredDigest}`))
-    throw new Error('Snapshot version dataset digest does not match manifest')
-
+  assertChannel(channel)
+  const { manifest, manifestSha256 } = readValidatedInputs(inputDir)
   if (!dryRun && !token) throw new Error('BLOB_READ_WRITE_TOKEN is not set')
+  const version = versionForManifest(manifestSha256)
+  console.log(`Publishing dataset ${manifest.dataset_id} as ${version}`)
 
-  console.log(
-    `Publishing immutable dataset ${manifest.dataset_id} as ${version}`,
+  const expected = new Map(
+    Object.values(manifest.artifacts).map((descriptor) => [
+      descriptor.file,
+      descriptor,
+    ]),
   )
-  const uploaded = new Map()
-  for (const fileName of DEPLOYABLE_ARTIFACTS) {
-    const result = await uploadFile({
-      token,
-      pathname: `${version}/${fileName}`,
-      filePath: resolve(inputDir, fileName),
+  expected.set('manifest.json', {
+    file: 'manifest.json',
+    sha256: manifestSha256,
+  })
+  const urls = new Map()
+  // The manifest goes last so a visible manifest implies its artifacts exist.
+  for (const fileName of [...SNAPSHOT_ARTIFACTS, 'manifest.json']) {
+    const pathname = snapshotPath(version, fileName)
+    const filePath = resolve(inputDir, fileName)
+    if (dryRun) {
+      console.log(`Would upload ${fileName} -> ${pathname}`)
+      continue
+    }
+    const existing = await headImpl(pathname)
+    if (existing) {
+      console.log(`Exists ${pathname}; verifying instead of uploading`)
+      await fetchVerified(existing.url, expected.get(fileName), fetchImpl)
+      urls.set(fileName, existing.url)
+      continue
+    }
+    console.log(
+      `Upload ${fileName} (${(statSync(filePath).size / 1e6).toFixed(1)} MB) -> ${pathname}`,
+    )
+    const result = await putImpl(pathname, createReadStream(filePath), {
+      access: 'public',
+      addRandomSuffix: false,
       allowOverwrite: false,
-      dryRun,
-      putImpl,
+      cacheControlMaxAge: IMMUTABLE_MAX_AGE,
+      contentType: contentType(fileName),
+      token,
     })
-    uploaded.set(fileName, result.url)
+    urls.set(fileName, result.url)
   }
 
   if (!dryRun) {
-    for (const descriptor of Object.values(manifest.artifacts)) {
-      await verifyRemoteArtifact(
-        uploaded.get(descriptor.file),
-        descriptor,
-        fetchImpl,
-      )
-    }
-    const remoteManifest = await fetchImpl(uploaded.get('manifest.json'), {
-      cache: 'no-store',
-    })
-    if (!remoteManifest.ok)
-      throw new Error('Remote manifest verification failed')
-    const remoteManifestBytes = Buffer.from(await remoteManifest.arrayBuffer())
-    if (
-      createHash('sha256').update(remoteManifestBytes).digest('hex') !==
-      sha256File(manifestPath)
-    ) {
-      throw new Error('Remote manifest hash mismatch')
+    for (const [fileName, descriptor] of expected) {
+      await fetchVerified(urls.get(fileName), descriptor, fetchImpl)
     }
   }
 
   const pointer = {
     schemaVersion: 1,
     datasetVersion: version,
-    manifestUrl: uploaded.get('manifest.json'),
-    manifestSha256: sha256File(manifestPath),
+    datasetId: manifest.dataset_id,
+    manifestUrl:
+      urls.get('manifest.json') ??
+      `dry-run://${snapshotPath(version, 'manifest.json')}`,
+    manifestSha256,
   }
-  const pointerPath = `channels/${channel}.json`
-  console.log(`Update channel pointer -> ${pointerPath}`)
-  if (!dryRun) {
-    await putImpl(pointerPath, JSON.stringify(pointer), {
-      access: 'public',
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      token,
-      contentType: 'application/json',
-    })
-  }
+  await writePointer({ channel, pointer, token, putImpl, dryRun })
   console.log(
     dryRun
       ? 'Dry run complete; no remote writes performed'
@@ -248,15 +250,62 @@ export async function publishDataset({
   return pointer
 }
 
+/** Point a channel at an already published version (promotion or rollback). */
+export async function promoteDataset({
+  version,
+  channel,
+  token,
+  putImpl = put,
+  headImpl = (pathname) => defaultHead(pathname, token),
+  fetchImpl = fetch,
+}) {
+  assertChannel(channel)
+  if (!VERSION_PATTERN.test(version ?? ''))
+    throw new Error('--promote requires a version like v0123456789abcdef')
+  if (!token) throw new Error('BLOB_READ_WRITE_TOKEN is not set')
+
+  const manifestBlob = await headImpl(snapshotPath(version, 'manifest.json'))
+  if (!manifestBlob) throw new Error(`Version ${version} is not published`)
+  const response = await fetchImpl(manifestBlob.url, { cache: 'no-store' })
+  if (!response.ok) throw new Error(`Could not read ${version} manifest`)
+  const manifestBytes = Buffer.from(await response.arrayBuffer())
+  const manifestSha256 = sha256Bytes(manifestBytes)
+  if (versionForManifest(manifestSha256) !== version)
+    throw new Error(`Remote manifest for ${version} does not match its version`)
+  const manifest = JSON.parse(manifestBytes.toString('utf8'))
+  for (const descriptor of Object.values(manifest.artifacts)) {
+    const blob = await headImpl(snapshotPath(version, descriptor.file))
+    if (!blob)
+      throw new Error(`Version ${version} is missing ${descriptor.file}`)
+    await fetchVerified(blob.url, descriptor, fetchImpl)
+  }
+
+  const pointer = {
+    schemaVersion: 1,
+    datasetVersion: version,
+    datasetId: manifest.dataset_id,
+    manifestUrl: manifestBlob.url,
+    manifestSha256,
+  }
+  await writePointer({ channel, pointer, token, putImpl, dryRun: false })
+  console.log(`Pointed ${channel} at ${version}`)
+  return pointer
+}
+
 async function main() {
   loadEnvFiles()
   const args = parseArgs(process.argv)
+  const token = process.env.BLOB_READ_WRITE_TOKEN
+  const channel = args.get('--channel')
+  if (args.has('--promote')) {
+    await promoteDataset({ version: args.get('--promote'), channel, token })
+    return
+  }
   await publishDataset({
     inputDir: resolve(args.get('--input-dir') || 'index_out'),
-    channel: args.get('--channel'),
+    channel,
     dryRun: Boolean(args.get('--dry-run')),
-    requestedVersion: args.get('--version'),
-    token: process.env.BLOB_READ_WRITE_TOKEN,
+    token,
   })
 }
 

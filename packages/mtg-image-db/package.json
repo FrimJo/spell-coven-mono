@@ -2,18 +2,11 @@
   "name": "@repo/mtg-image-db",
   "private": true,
   "type": "module",
-  "files": [
-    "index_out"
-  ],
-  "exports": {
-    "./*": "./index_out/*"
-  },
   "scripts": {
-    "build": "python download_images.py --kind unique_artwork --cache image_cache --bulk-dir bulk_data && python build_embeddings.py --kind unique_artwork --out index_out --cache image_cache --bulk-dir bulk_data && python export_for_browser.py && python validate_artifacts.py",
-    "export-browser": "python export_for_browser.py && python validate_artifacts.py",
-    "validate": "python validate_artifacts.py",
-    "benchmark": "python benchmark.py",
-    "test": "python -m unittest discover -s tests -p 'test_*.py' && node --test scripts/deploy_to_blob.test.mjs"
+    "build": "make build",
+    "validate": "make validate",
+    "benchmark": "make benchmark",
+    "test": "make test"
   },
   "devDependencies": {
     "@huggingface/transformers": "^3.8.1",
