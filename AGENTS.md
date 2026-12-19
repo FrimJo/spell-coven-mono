@@ -72,3 +72,17 @@ The app uses Discord OAuth via Convex. Without Discord credentials you can still
 ### Backend (Convex)
 
 The backend is fully hosted on Convex Cloud. No local database is needed. The production read-only endpoint (`VITE_CONVEX_URL`) is already committed in `.env.development`. Running `bun run convex:dev` (which starts a local Convex dev watcher) requires a `CONVEX_DEPLOYMENT` value in `.env.development.local` — this is not needed for front-end dev server work.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues in `FrimJo/spell-coven-mono`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
