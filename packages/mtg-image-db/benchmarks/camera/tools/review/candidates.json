@@ -1,0 +1,2722 @@
+[
+  {
+    "id": "victor-5r61a-IMG_3442_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3442_png.rf.5e0b70e70791c2337e32b8b513345cfb.jpg",
+    "corrected": true,
+    "card_px": [242, 252],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [233.5500030517578, 436.5199890136719],
+      [241.32000732421875, 189.5800018310547],
+      [474.4599914550781, 191.11000061035156],
+      [476.0899963378906, 441.7300109863281]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3477_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3477_png.rf.8d2c5655b97331aa336378e05508ee6b.jpg",
+    "corrected": true,
+    "card_px": [295, 278],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [189.77999877929688, 142.9499969482422],
+      [422.9200134277344, 176.0800018310547],
+      [363.20001220703125, 421.17999267578125],
+      [127.61000061035156, 388.04998779296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3445_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3445_png.rf.0891bda54b3e9c7dc163e71d6abc902b.jpg",
+    "corrected": true,
+    "card_px": [258, 258],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [185.69000244140625, 195.10000610351562],
+      [417.19000244140625, 203.3800048828125],
+      [398.7900085449219, 454.0],
+      [158.2899932861328, 441.42999267578125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3960_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3960_png.rf.4828b182ba2ce53951be3fe275ed5456.jpg",
+    "corrected": true,
+    "card_px": [417, 433],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [80.83999633789062, 82.55000305175781],
+      [484.0899963378906, 89.8499984741211],
+      [485.05999755859375, 515.739990234375],
+      [67.20999908447266, 515.739990234375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3471_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3471_png.rf.0853c84ca6f3c5150c01ea45fceff218.jpg",
+    "corrected": true,
+    "card_px": [245, 255],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [196.3300018310547, 176.69000244140625],
+      [432.3299865722656, 172.08999633789062],
+      [442.1400146484375, 423.3299865722656],
+      [202.8699951171875, 427.32000732421875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4018_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4018_png.rf.d030165af733413ee1460cb0d1569670.jpg",
+    "corrected": true,
+    "card_px": [408, 428],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [170.5399932861328, 127.58999633789062],
+      [556.6699829101562, 115.58999633789062],
+      [560.4600219726562, 544.1400146484375],
+      [151.58999633789062, 524.8800048828125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3526_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3526_png.rf.a390a8c85636ca83639341e105302b8c.jpg",
+    "corrected": true,
+    "card_px": [244, 255],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [202.8699951171875, 158.89999389648438],
+      [441.32000732421875, 161.66000366210938],
+      [440.9200134277344, 414.1300048828125],
+      [197.13999938964844, 411.6700134277344]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3479_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3479_png.rf.3cbbd69d99efab9afb721dcc31a52bcd.jpg",
+    "corrected": true,
+    "card_px": [242, 250],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [198.77999877929688, 166.8800048828125],
+      [437.239990234375, 170.25],
+      [439.2799987792969, 417.19000244140625],
+      [197.13999938964844, 416.5799865722656]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3505_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3505_png.rf.7912b1744f124729126a9904a7ad4a42.jpg",
+    "corrected": true,
+    "card_px": [242, 253],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [215.9600067138672, 173.6300048828125],
+      [453.6000061035156, 173.6300048828125],
+      [456.8699951171875, 427.32000732421875],
+      [214.32000732421875, 426.3999938964844]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4009_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4009_png.rf.7ad0d897692c964d284c7ac0d14496f0.jpg",
+    "corrected": true,
+    "card_px": [381, 386],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [160.00999450683594, 448.1400146484375],
+      [176.00999450683594, 79.58000183105469],
+      [541.510009765625, 80.22000122070312],
+      [519.6199951171875, 466.1400146484375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3504_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3504_png.rf.c9a6a9686d8338f6ca58c785298bce48.jpg",
+    "corrected": true,
+    "card_px": [257, 258],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [179.97000122070312, 160.74000549316406],
+      [417.6000061035156, 152.14999389648438],
+      [437.6400146484375, 402.7799987792969],
+      [196.74000549316406, 411.05999755859375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4011_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4011_png.rf.4160f7f6d2aedb92281ae5f815dd7676.jpg",
+    "corrected": true,
+    "card_px": [378, 387],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [136.42999267578125, 67.58000183105469],
+      [512.030029296875, 54.63999938964844],
+      [514.97998046875, 435.82000732421875],
+      [165.91000366210938, 442.45001220703125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3528_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3528_png.rf.5ef99adc1dfd4cb236ce63d3001a097a.jpg",
+    "corrected": true,
+    "card_px": [254, 261],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [202.0500030517578, 135.89999389648438],
+      [438.8699951171875, 146.32000732421875],
+      [424.1499938964844, 397.25],
+      [184.4600067138672, 386.2099914550781]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3524_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3524_png.rf.edbdf015050ed8918d11fc56cebac7af.jpg",
+    "corrected": true,
+    "card_px": [245, 251],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [192.24000549316406, 177.30999755859375],
+      [430.69000244140625, 177.9199981689453],
+      [437.239990234375, 427.010009765625],
+      [193.8699951171875, 429.1600036621094]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3544_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3544_png.rf.9d7d66f204c66f466e7d212da9e65330.jpg",
+    "corrected": true,
+    "card_px": [256, 259],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [290.3999938964844, 157.67999267578125],
+      [527.6300048828125, 166.25999450683594],
+      [513.719970703125, 416.8900146484375],
+      [270.7699890136719, 406.760009765625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3547_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3547_png.rf.67ff0d89bf16486a578167198bb29d2d.jpg",
+    "corrected": true,
+    "card_px": [266, 264],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [188.9600067138672, 168.72000122070312],
+      [424.1499938964844, 186.82000732421875],
+      [394.70001220703125, 433.45001220703125],
+      [157.47000122070312, 415.9700012207031]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3540_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3540_png.rf.05c0a532af6544bd902e66f5fe8b3af3.jpg",
+    "corrected": true,
+    "card_px": [256, 259],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [134.97000122070312, 219.02999877929688],
+      [374.25, 211.97000122070312],
+      [391.42999267578125, 462.8999938964844],
+      [149.6999969482422, 471.79998779296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4041_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4041_png.rf.dda03e56c7c62f66c381b4978cc5c288.jpg",
+    "corrected": false,
+    "card_px": [400, 416],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [61.5, 104.5],
+      [461.5, 104.5],
+      [461.5, 520.5],
+      [61.5, 520.5]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3467_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3467_png.rf.17cb86317b3793a9258b84a649eb9d07.jpg",
+    "corrected": true,
+    "card_px": [240, 252],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [139.05999755859375, 126.37999725341797],
+      [373.8399963378906, 130.3699951171875],
+      [368.92999267578125, 378.5400085449219],
+      [132.92999267578125, 375.4700012207031]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3532_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3532_png.rf.9f1c76b34cb35d83ea37aefe013056c4.jpg",
+    "corrected": true,
+    "card_px": [246, 252],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [166.05999755859375, 207.97999572753906],
+      [404.1000061035156, 204.9199981689453],
+      [412.69000244140625, 453.3900146484375],
+      [171.7899932861328, 457.07000732421875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4036_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4036_png.rf.cae18e3efd3f9d711ae4b6f6d8780abe.jpg",
+    "corrected": true,
+    "card_px": [378, 401],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [137.57000732421875, 98.41000366210938],
+      [514.2899780273438, 92.86000061035156],
+      [504.760009765625, 494.44000244140625],
+      [135.4499969482422, 490.4800109863281]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3508_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3508_png.rf.31fd4ec63dd4899779bf2098d94a9d7d.jpg",
+    "corrected": true,
+    "card_px": [251, 256],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [176.69000244140625, 139.27000427246094],
+      [414.3299865722656, 131.2899932861328],
+      [428.239990234375, 380.3800048828125],
+      [188.14999389648438, 388.04998779296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4045_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4045_png.rf.d530982c0cfdfc3b916c8cd769636b02.jpg",
+    "corrected": true,
+    "card_px": [403, 434],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [67.72000122070312, 85.70999908447266],
+      [465.6099853515625, 79.36000061035156],
+      [447.6199951171875, 514.2899780273438],
+      [62.43000030517578, 488.1000061035156]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3651_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3651_png.rf.22d48d6aba4d10c4ebbbf2b6df41859f.jpg",
+    "corrected": true,
+    "card_px": [478, 488],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [122.75, 90.4800033569336],
+      [552.3800048828125, 66.66999816894531],
+      [601.0599975585938, 530.1599731445312],
+      [149.2100067138672, 555.5599975585938]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3568_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3568_png.rf.248c3f9f3de4e28fa972a96e338faedd.jpg",
+    "corrected": true,
+    "card_px": [285, 276],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [224.13999938964844, 209.82000732421875],
+      [459.7300109863281, 237.1199951171875],
+      [413.1000061035156, 486.5199890136719],
+      [174.64999389648438, 459.2200012207031]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3586_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3586_png.rf.4e9a31ad6cd8db21470262365d19f471.jpg",
+    "corrected": true,
+    "card_px": [310, 316],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [115.33999633789062, 153.3800048828125],
+      [418.8299865722656, 154.3000030517578],
+      [425.3699951171875, 466.2799987792969],
+      [125.16000366210938, 469.9599914550781]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3561_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3561_png.rf.e25d00245ca3d42b7d6ac75bc1a1fc94.jpg",
+    "corrected": true,
+    "card_px": [255, 263],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [130.8800048828125, 452.4700012207031],
+      [149.6999969482422, 200.6199951171875],
+      [386.5199890136719, 211.36000061035156],
+      [372.20001220703125, 464.1300048828125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3560_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3560_png.rf.a48a9bff2d3762130d8443df79d364d3.jpg",
+    "corrected": true,
+    "card_px": [254, 260],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [141.52000427246094, 179.75999450683594],
+      [377.5199890136719, 189.27000427246094],
+      [362.79998779296875, 439.8900146484375],
+      [122.69999694824219, 427.6199951171875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3513_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3513_png.rf.43f28838a453fe510fea497f2c0c2461.jpg",
+    "corrected": true,
+    "card_px": [254, 258],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [192.24000549316406, 167.49000549316406],
+      [429.8699951171875, 176.38999938964844],
+      [413.9200134277344, 426.3999938964844],
+      [175.8800048828125, 416.2699890136719]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3533_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3533_png.rf.598bba940767962eb9e47e0d1b1c1e06.jpg",
+    "corrected": true,
+    "card_px": [241, 251],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [147.24000549316406, 220.25],
+      [385.2900085449219, 219.3300018310547],
+      [387.739990234375, 470.8800048828125],
+      [146.02000427246094, 470.57000732421875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3593_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3593_png.rf.3e514000c88b0352482d790a18bf8afd.jpg",
+    "corrected": true,
+    "card_px": [269, 282],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [174.24000549316406, 218.41000366210938],
+      [432.3299865722656, 223.32000732421875],
+      [431.9200134277344, 501.25],
+      [162.3800048828125, 496.0299987792969]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3986_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3986_png.rf.53bdb85f287bb7373351c4d99da2a453.jpg",
+    "corrected": true,
+    "card_px": [348, 360],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [164.3699951171875, 133.61000061035156],
+      [494.1000061035156, 128.0800018310547],
+      [513.2999877929688, 478.7200012207031],
+      [171.75999450683594, 488.69000244140625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3509_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3509_png.rf.93602795f63b01a267b826e092eb5ce1.jpg",
+    "corrected": true,
+    "card_px": [263, 264],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [182.4199981689453, 147.86000061035156],
+      [416.3800048828125, 162.27999877929688],
+      [389.3800048828125, 412.5899963378906],
+      [152.97000122070312, 396.0299987792969]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3588_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3588_png.rf.9063ee1615b44eb08c2f97849797f4d0.jpg",
+    "corrected": true,
+    "card_px": [309, 321],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [105.12000274658203, 123.93000030517578],
+      [408.6000061035156, 129.14999389648438],
+      [398.7900085449219, 445.4200134277344],
+      [98.9800033569336, 442.0400085449219]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3503_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3503_png.rf.3f1d61b110a422e8dd7eebc0ec4f5eb0.jpg",
+    "corrected": true,
+    "card_px": [240, 250],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [192.24000549316406, 170.25],
+      [429.05999755859375, 172.08999633789062],
+      [429.05999755859375, 421.17999267578125],
+      [188.9600067138672, 420.8800048828125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3572_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3572_png.rf.ef914236690d36f40fac07976b71ae74.jpg",
+    "corrected": true,
+    "card_px": [240, 254],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [208.19000244140625, 167.8000030517578],
+      [446.2300109863281, 167.17999267578125],
+      [449.1000061035156, 419.95001220703125],
+      [212.27999877929688, 421.17999267578125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3556_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3556_png.rf.067a5ac1d6bbbbf860c4764911f07d36.jpg",
+    "corrected": true,
+    "card_px": [249, 257],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [182.4199981689453, 195.10000610351562],
+      [418.4200134277344, 203.0800018310547],
+      [408.6000061035156, 452.7799987792969],
+      [168.9199981689453, 445.1099853515625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3577_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3577_png.rf.21adf17b32d99dbdc3923904cf58f543.jpg",
+    "corrected": true,
+    "card_px": [245, 254],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [216.77999877929688, 166.25999450683594],
+      [454.82000732421875, 170.25],
+      [449.510009765625, 420.8800048828125],
+      [209.00999450683594, 416.5799865722656]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3557_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3557_png.rf.0207c4bb3c207b9279c1ba278232eced.jpg",
+    "corrected": true,
+    "card_px": [283, 271],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [157.47000122070312, 198.1699981689453],
+      [391.0199890136719, 175.16000366210938],
+      [440.510009765625, 419.6499938964844],
+      [204.50999450683594, 446.3399963378906]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3654_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3654_png.rf.126e915eaef46afee49ceeda2d23795e.jpg",
+    "corrected": true,
+    "card_px": [513, 540],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [123.94000244140625, 93.8499984741211],
+      [634.8200073242188, 85.86000061035156],
+      [643.1500244140625, 619.0],
+      [132.27999877929688, 626.97998046875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3565_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3565_png.rf.ae45e88e8e73fb4cb2edbea3365a4702.jpg",
+    "corrected": true,
+    "card_px": [258, 260],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [178.74000549316406, 194.49000549316406],
+      [416.7799987792969, 203.3800048828125],
+      [400.4200134277344, 454.9200134277344],
+      [158.6999969482422, 445.1099853515625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3662_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3662_png.rf.27e3b9614d3e95cddcd381cb0aed2eba.jpg",
+    "corrected": true,
+    "card_px": [479, 487],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [62.43000030517578, 485.7099914550781],
+      [82.54000091552734, 11.109999656677246],
+      [541.7999877929688, 15.869999885559082],
+      [521.6900024414062, 498.4100036621094]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3669_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3669_png.rf.a33dff367cbf09652d96ea9dc34bc0bb.jpg",
+    "corrected": true,
+    "card_px": [428, 429],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [129.10000610351562, 103.18000030517578],
+      [541.7999877929688, 102.37999725341797],
+      [557.6699829101562, 517.4600219726562],
+      [151.32000732421875, 531.75]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3678_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3678_png.rf.2192a52c7ed29b797074fbf10b0ba558.jpg",
+    "corrected": true,
+    "card_px": [521, 534],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [68.77999877929688, 604.760009765625],
+      [80.41999816894531, 79.36000061035156],
+      [569.3099975585938, 70.63999938964844],
+      [590.47998046875, 600.7899780273438]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3689_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3689_png.rf.2f28aeacb7169fabecc9840c31cc221a.jpg",
+    "corrected": true,
+    "card_px": [554, 569],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [37.040000915527344, 576.97998046875],
+      [29.6299991607666, 7.940000057220459],
+      [565.0800170898438, 11.899999618530273],
+      [584.1300048828125, 561.9099731445312]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3667_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3667_png.rf.30c561f5dda8e65b9b8a92c18e9eff71.jpg",
+    "corrected": true,
+    "card_px": [483, 493],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [76.19000244140625, 88.88999938964844],
+      [543.9099731445312, 100.79000091552734],
+      [532.280029296875, 582.5399780273438],
+      [60.31999969482422, 571.4299926757812]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3515_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3515_png.rf.c4b1061db8d002c6f26c49a6c2bac269.jpg",
+    "corrected": true,
+    "card_px": [258, 259],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [193.0500030517578, 134.36000061035156],
+      [429.8699951171875, 143.8699951171875],
+      [411.4700012207031, 393.57000732421875],
+      [171.7899932861328, 382.5299987792969]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3602_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3602_png.rf.4217a98e8f040f9bee87f4ddbb4488c5.jpg",
+    "corrected": true,
+    "card_px": [301, 296],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [140.6999969482422, 200.6199951171875],
+      [400.4200134277344, 180.99000549316406],
+      [442.54998779296875, 456.4599914550781],
+      [178.3300018310547, 477.6199951171875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3686_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3686_png.rf.51a61ccb221b641c572f178684ced282.jpg",
+    "corrected": true,
+    "card_px": [498, 512],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [59.2599983215332, 50.790000915527344],
+      [550.260009765625, 54.7599983215332],
+      [557.6699829101562, 552.3800048828125],
+      [64.55000305175781, 563.489990234375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3672_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3672_png.rf.d208c3f9c50f3acc1f6947e67c38f292.jpg",
+    "corrected": true,
+    "card_px": [521, 533],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [85.70999908447266, 547.6199951171875],
+      [78.30999755859375, 28.56999969482422],
+      [556.6099853515625, 14.289999961853027],
+      [600.0, 534.9199829101562]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3516_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3516_png.rf.19a03f0b6f93ebde6c69ddc6cb86f098.jpg",
+    "corrected": true,
+    "card_px": [256, 260],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [171.7899932861328, 122.69999694824219],
+      [409.4200134277344, 113.80999755859375],
+      [427.8299865722656, 365.0400085449219],
+      [187.74000549316406, 374.54998779296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3482_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3482_png.rf.22f831b99a7cbb7d27393a5d7824a090.jpg",
+    "corrected": true,
+    "card_px": [281, 273],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [249.5, 162.5800018310547],
+      [477.32000732421875, 188.9600067138672],
+      [429.4599914550781, 435.6000061035156],
+      [195.50999450683594, 406.760009765625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3510_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3510_png.rf.963f5dab9551ac2fd26eecb1b3fbd527.jpg",
+    "corrected": true,
+    "card_px": [275, 269],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [226.17999267578125, 149.6999969482422],
+      [458.9100036621094, 171.1699981689453],
+      [420.4700012207031, 419.0299987792969],
+      [183.24000549316406, 396.0299987792969]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3697_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3697_png.rf.c9f5ce97a914ce9fb872514fda2d51d9.jpg",
+    "corrected": true,
+    "card_px": [517, 526],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [42.33000183105469, 570.6400146484375],
+      [79.36000061035156, 49.209999084472656],
+      [559.7899780273438, 60.31999969482422],
+      [559.7899780273438, 576.1900024414062]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3782_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3782_png.rf.108b35ea98da2139d3d2e7f218839858.jpg",
+    "corrected": true,
+    "card_px": [496, 514],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [63.810001373291016, 569.760009765625],
+      [78.26000213623047, 63.209999084472656],
+      [553.2100219726562, 58.2400016784668],
+      [560.4299926757812, 572.9199829101562]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4015_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4015_png.rf.37e6af18801b25b60b4a02d62161f20f.jpg",
+    "corrected": true,
+    "card_px": [437, 456],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [90.94999694824219, 79.9000015258789],
+      [513.2999877929688, 54.95000076293945],
+      [528.8800048828125, 511.92999267578125],
+      [102.31999969482422, 507.19000244140625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3511_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3511_png.rf.f3d954d113b3c7796394f9d45077b760.jpg",
+    "corrected": true,
+    "card_px": [256, 257],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [182.4199981689453, 160.1300048828125],
+      [417.6000061035156, 150.00999450683594],
+      [439.2799987792969, 395.7200012207031],
+      [201.63999938964844, 407.67999267578125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4012_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4012_png.rf.836fb49c28f84dff2dfe67da5fbd7249.jpg",
+    "corrected": true,
+    "card_px": [385, 387],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [184.42999267578125, 78.94999694824219],
+      [557.510009765625, 80.52999877929688],
+      [522.1400146484375, 466.45001220703125],
+      [171.8000030517578, 447.5]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4024_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4024_png.rf.ae0e60851306f71e3ae7c658414d75ac.jpg",
+    "corrected": true,
+    "card_px": [450, 455],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [78.31999969482422, 99.80000305175781],
+      [485.92999267578125, 75.83999633789062],
+      [528.8800048828125, 502.4599914550781],
+      [119.16999816894531, 531.1900024414062]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3706_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3706_png.rf.9e05ac408f9c566d132b5a143c9bfb89.jpg",
+    "corrected": true,
+    "card_px": [492, 526],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [57.13999938964844, 36.5099983215332],
+      [538.6199951171875, 30.950000762939453],
+      [541.7999877929688, 557.9400024414062],
+      [49.7400016784668, 538.8900146484375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3713_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3713_png.rf.bab5151ff9f187b66313c15c183d50d4.jpg",
+    "corrected": true,
+    "card_px": [497, 514],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [67.72000122070312, 565.0800170898438],
+      [65.61000061035156, 58.72999954223633],
+      [541.7999877929688, 53.18000030517578],
+      [562.9600219726562, 567.4600219726562]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3795_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3795_png.rf.287c1e70824b249b86969e729a240df7.jpg",
+    "corrected": true,
+    "card_px": [527, 564],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [19.860000610351562, 31.149999618530273],
+      [547.1900024414062, 20.770000457763672],
+      [542.969970703125, 585.5599975585938],
+      [30.700000762939453, 570.6599731445312]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3245_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3245_png.rf.a88c3aef61777cd7efea77218edc5d28.jpg",
+    "corrected": true,
+    "card_px": [302, 293],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [170.52000427246094, 195.6300048828125],
+      [423.9700012207031, 171.39999389648438],
+      [472.6300048828125, 443.5299987792969],
+      [209.05999755859375, 465.1400146484375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3724_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3724_png.rf.bebf9cf33db1c4358a154b6a003cb62e.jpg",
+    "corrected": true,
+    "card_px": [474, 514],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [104.76000213623047, 554.760009765625],
+      [107.94000244140625, 77.77999877929688],
+      [565.0800170898438, 61.11000061035156],
+      [578.8400268554688, 575.4000244140625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3750_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3750_png.rf.ee3f075dbbccd7dd926f9393a4961872.jpg",
+    "corrected": true,
+    "card_px": [495, 525],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [69.83999633789062, 543.6500244140625],
+      [88.88999938964844, 34.91999816894531],
+      [565.0800170898438, 34.91999816894531],
+      [560.8499755859375, 560.3200073242188]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3726_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3726_png.rf.0d201fd4affbbe61765111341ad79b8d.jpg",
+    "corrected": true,
+    "card_px": [481, 499],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [107.94000244140625, 95.23999786376953],
+      [562.9600219726562, 83.33000183105469],
+      [587.2999877929688, 576.97998046875],
+      [105.81999969482422, 582.5399780273438]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3745_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3745_png.rf.e0f1e64a3335cb215b00420a70d8ec21.jpg",
+    "corrected": true,
+    "card_px": [500, 523],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [55.029998779296875, 52.380001068115234],
+      [546.030029296875, 57.13999938964844],
+      [535.4500122070312, 576.1900024414062],
+      [45.5, 571.4299926757812]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3751_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3751_png.rf.20f5e53ffaa8bc63654be8141692c3cb.jpg",
+    "corrected": true,
+    "card_px": [532, 561],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [59.2599983215332, 23.809999465942383],
+      [571.4299926757812, 0.0],
+      [591.530029296875, 561.9099731445312],
+      [70.9000015258789, 546.8200073242188]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3702_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3702_png.rf.d493200321d5e3d38baaed440f1febb7.jpg",
+    "corrected": true,
+    "card_px": [554, 551],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [71.95999908447266, 49.209999084472656],
+      [594.7100219726562, 34.130001068115234],
+      [626.4600219726562, 567.4600219726562],
+      [114.29000091552734, 585.7100219726562]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3781_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3781_png.rf.146ded34216ce70c938282e3870d21db.jpg",
+    "corrected": true,
+    "card_px": [559, 561],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [37.31999969482422, 79.45999908447266],
+      [583.9099731445312, 63.65999984741211],
+      [596.5499877929688, 616.7100219726562],
+      [79.45999908447266, 625.2899780273438]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3699_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3699_png.rf.a904efba9cab6c285938783c1f7e7ad1.jpg",
+    "corrected": true,
+    "card_px": [504, 526],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [65.61000061035156, 52.380001068115234],
+      [565.0800170898438, 63.4900016784668],
+      [552.3800048828125, 578.5700073242188],
+      [60.31999969482422, 579.3599853515625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3823_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3823_png.rf.a45fddeb0d09bd5beb2290c85e5ccbe5.jpg",
+    "corrected": true,
+    "card_px": [268, 271],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [155.6699981689453, 202.9600067138672],
+      [403.0, 213.8699951171875],
+      [389.54998779296875, 474.6700134277344],
+      [134.5800018310547, 467.29998779296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3287_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3287_png.rf.d2a3b6d5468182bda6ff56f1ef15f8fd.jpg",
+    "corrected": true,
+    "card_px": [293, 284],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [180.63999938964844, 405.8599853515625],
+      [138.60000610351562, 141.91000366210938],
+      [392.42999267578125, 120.87999725341797],
+      [431.75, 384.260009765625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3286_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3286_png.rf.16f1e0bd93ba2a6088c4da44ccaf1db4.jpg",
+    "corrected": true,
+    "card_px": [257, 264],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [144.8300018310547, 158.25999450683594],
+      [400.6099853515625, 159.4199981689453],
+      [402.1600036621094, 423.0899963378906],
+      [148.72000122070312, 422.79998779296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3240_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3240_png.rf.49f80a70a27802c428ab32fc64b79e8e.jpg",
+    "corrected": true,
+    "card_px": [263, 276],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [196.22000122070312, 178.11000061035156],
+      [454.7200012207031, 178.39999389648438],
+      [453.54998779296875, 454.6199951171875],
+      [190.75999450683594, 450.8299865722656]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3725_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3725_png.rf.6efba4eebe8b15f81307c2ae155c03d2.jpg",
+    "corrected": true,
+    "card_px": [471, 498],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [106.87999725341797, 599.2100219726562],
+      [105.81999969482422, 107.94000244140625],
+      [569.3099975585938, 107.13999938964844],
+      [577.780029296875, 605.5599975585938]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3727_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3727_png.rf.fab37b9ba0338acc5677b6df3f04656a.jpg",
+    "corrected": true,
+    "card_px": [533, 538],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [48.68000030517578, 100.0],
+      [553.4400024414062, 92.05999755859375],
+      [582.010009765625, 613.489990234375],
+      [84.66000366210938, 630.9500122070312]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3252_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3252_png.rf.42f1628d5691763da46dcda4ca46dbfc.jpg",
+    "corrected": true,
+    "card_px": [287, 287],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [172.0800018310547, 180.4499969482422],
+      [426.29998779296875, 163.22000122070312],
+      [459.3900146484375, 434.7699890136719],
+      [197.77000427246094, 450.8299865722656]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3270_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3270_png.rf.83e3be6445b263dd1e33e1d006fcdd46.jpg",
+    "corrected": true,
+    "card_px": [284, 286],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [198.5500030517578, 167.60000610351562],
+      [460.55999755859375, 177.52999877929688],
+      [442.6499938964844, 454.0400085449219],
+      [175.97000122070312, 440.8999938964844]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3789_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3789_png.rf.ae5142df434a85c529170fe5d72dba20.jpg",
+    "corrected": true,
+    "card_px": [531, 557],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [49.36000061035156, 41.540000915527344],
+      [579.6900024414062, 54.630001068115234],
+      [580.9000244140625, 585.5599975585938],
+      [51.77000045776367, 598.6599731445312]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3771_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3771_png.rf.023a1745325666e30d298793851e7b0d.jpg",
+    "corrected": true,
+    "card_px": [496, 511],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [81.26000213623047, 561.1799926757812],
+      [97.5199966430664, 55.08000183105469],
+      [576.6799926757812, 60.04999923706055],
+      [577.8900146484375, 566.5999755859375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3763_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3763_png.rf.ce43c8c1cdafd158f421a2d40fe30ea6.jpg",
+    "corrected": true,
+    "card_px": [529, 540],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [98.72000122070312, 45.150001525878906],
+      [606.1799926757812, 30.25],
+      [627.8499755859375, 568.4099731445312],
+      [119.79000091552734, 571.1199951171875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3769_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3769_png.rf.0a0d942225116acb43f8cc9a72526f7e.jpg",
+    "corrected": true,
+    "card_px": [527, 537],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [103.54000091552734, 567.0499877929688],
+      [86.68000030517578, 34.310001373291016],
+      [614.0, 34.7599983215332],
+      [609.1900024414062, 572.02001953125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3728_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3728_png.rf.139b0e33a6d1ed3dca5a5b448e70cd18.jpg",
+    "corrected": true,
+    "card_px": [512, 523],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [93.12000274658203, 574.5999755859375],
+      [82.54000091552734, 58.72999954223633],
+      [588.3599853515625, 53.18000030517578],
+      [594.7100219726562, 576.97998046875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3276_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3276_png.rf.0ad7162688238d07601d5bbd2839928f.jpg",
+    "corrected": true,
+    "card_px": [270, 279],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [175.5800018310547, 162.33999633789062],
+      [437.20001220703125, 166.13999938964844],
+      [430.20001220703125, 442.07000732421875],
+      [167.02000427246094, 435.94000244140625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3825_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3825_png.rf.e7c7cb9f5ede65cd48ed394e5d9e9b4a.jpg",
+    "corrected": true,
+    "card_px": [281, 278],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [174.2100067138672, 204.5800018310547],
+      [420.6300048828125, 188.25],
+      [456.1600036621094, 449.8500061035156],
+      [207.4499969482422, 466.4700012207031]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3757_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3757_png.rf.2ed70773a979f6698e2966f72c64b060.jpg",
+    "corrected": true,
+    "card_px": [488, 526],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [75.30000305175781, 57.68000030517578],
+      [556.75, 44.459999084472656],
+      [561.5499877929688, 570.77001953125],
+      [72.9000015258789, 551.5399780273438]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3804_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3804_png.rf.215efe899576b6f7801ef5f62cadaec8.jpg",
+    "corrected": true,
+    "card_px": [547, 543],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [38.529998779296875, 57.790000915527344],
+      [567.0499877929688, 41.540000915527344],
+      [585.7100219726562, 563.8900146484375],
+      [99.31999969482422, 585.1099853515625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3803_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3803_png.rf.2861a886f237283269b990f53e722857.jpg",
+    "corrected": true,
+    "card_px": [538, 565],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [18.059999465942383, 27.09000015258789],
+      [556.8200073242188, 26.190000534057617],
+      [545.3800048828125, 591.4299926757812],
+      [21.670000076293945, 591.4299926757812]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3255_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3255_png.rf.d6c7de55a64b76a5fcdc0d4bfaa4ec97.jpg",
+    "corrected": true,
+    "card_px": [284, 283],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [193.10000610351562, 186.0],
+      [451.2200012207031, 174.89999389648438],
+      [477.29998779296875, 446.1600036621094],
+      [213.74000549316406, 458.4200134277344]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3227_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3227_png.rf.388d7cf0d721981cdbf48a24f2cdcda7.jpg",
+    "corrected": true,
+    "card_px": [301, 294],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [157.27999877929688, 207.89999389648438],
+      [417.739990234375, 188.3300018310547],
+      [458.6199951171875, 464.260009765625],
+      [189.99000549316406, 482.95001220703125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3692_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3692_png.rf.34ccaf3aa739e34c1f3699459856e60b.jpg",
+    "corrected": true,
+    "card_px": [535, 546],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [25.399999618530273, 74.5999984741211],
+      [559.7899780273438, 78.56999969482422],
+      [560.8499755859375, 608.72998046875],
+      [47.619998931884766, 621.4299926757812]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3257_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3257_png.rf.3575f4fa08f62fc03b80e415600b3b41.jpg",
+    "corrected": true,
+    "card_px": [299, 290],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [204.77999877929688, 190.9600067138672],
+      [454.3299865722656, 166.72000122070312],
+      [504.1600036621094, 435.05999755859375],
+      [244.49000549316406, 457.25]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3393_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3393_png.rf.1bf027994521ac6cec8f74cf877787df.jpg",
+    "corrected": true,
+    "card_px": [284, 279],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [174.44000244140625, 237.3300018310547],
+      [412.1000061035156, 213.32000732421875],
+      [458.8699951171875, 470.8800048828125],
+      [209.4199981689453, 492.3699951171875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3695_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3695_png.rf.f335d3f29dc6bc46e5618249f93a7837.jpg",
+    "corrected": true,
+    "card_px": [500, 516],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [112.16999816894531, 532.5399780273438],
+      [105.81999969482422, 26.979999542236328],
+      [590.47998046875, 15.869999885559082],
+      [606.3499755859375, 527.780029296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3735_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3735_png.rf.3c77e2b6a61547befa4d5da6359e29bb.jpg",
+    "corrected": true,
+    "card_px": [498, 506],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [74.06999969482422, 60.31999969482422],
+      [517.4600219726562, 68.25],
+      [492.05999755859375, 566.6699829101562],
+      [19.049999237060547, 524.5999755859375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3269_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3269_png.rf.6a00c61f07a87717535a93fc37274020.jpg",
+    "corrected": true,
+    "card_px": [266, 277],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [199.3300018310547, 224.25],
+      [459.7799987792969, 222.7899932861328],
+      [462.8999938964844, 499.8800048828125],
+      [196.22000122070312, 500.760009765625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3305_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3305_png.rf.112a7d15eab3be574ad806b99f427faf.jpg",
+    "corrected": true,
+    "card_px": [308, 294],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [151.8300018310547, 217.82000732421875],
+      [401.7799987792969, 184.8300018310547],
+      [460.1700134277344, 447.32000732421875],
+      [212.17999267578125, 479.739990234375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3299_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3299_png.rf.2da4e36249cad960fe57aed1e41d8297.jpg",
+    "corrected": true,
+    "card_px": [260, 269],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [204.0, 205.55999755859375],
+      [455.5, 211.39999389648438],
+      [447.7099914550781, 475.05999755859375],
+      [195.44000244140625, 470.1000061035156]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3341_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3341_png.rf.e82917d542d56f01b6fae88148547d11.jpg",
+    "corrected": true,
+    "card_px": [278, 265],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [211.39999389648438, 184.24000549316406],
+      [438.760009765625, 162.63999938964844],
+      [490.1499938964844, 404.989990234375],
+      [250.3300018310547, 428.3500061035156]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3300_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3300_png.rf.b4287a56fa758baa69ee892fdecd630a.jpg",
+    "corrected": true,
+    "card_px": [293, 286],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [132.3699951171875, 198.5500030517578],
+      [382.30999755859375, 175.47999572753906],
+      [425.5199890136719, 438.8599853515625],
+      [175.19000244140625, 462.2200012207031]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3354_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3354_png.rf.2044f8da8e7cfca76c9b96e99a0a3a18.jpg",
+    "corrected": true,
+    "card_px": [248, 256],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [93.54000091552734, 246.5],
+      [326.1400146484375, 243.02000427246094],
+      [332.0400085449219, 499.32000732421875],
+      [83.43000030517578, 499.0]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3352_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3352_png.rf.5603deb5cb25b3bbfd09f922658a63e1.jpg",
+    "corrected": true,
+    "card_px": [240, 249],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [189.0800018310547, 192.25],
+      [417.5899963378906, 189.0800018310547],
+      [427.45001220703125, 435.989990234375],
+      [186.97999572753906, 438.5400085449219]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3819_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3819_png.rf.2c6ba4374537f3b5236c8a54b3ea37c0.jpg",
+    "corrected": true,
+    "card_px": [253, 265],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [150.5800018310547, 176.22000122070312],
+      [400.1000061035156, 180.86000061035156],
+      [401.19000244140625, 441.9200134277344],
+      [147.30999755859375, 441.1000061035156]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3351_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3351_png.rf.150b22949c06bbb2cffcf787fa5755a6.jpg",
+    "corrected": true,
+    "card_px": [241, 244],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [241.80999755859375, 158.3300018310547],
+      [470.19000244140625, 156.41000366210938],
+      [482.989990234375, 399.8999938964844],
+      [242.1300048828125, 400.6199951171875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3339_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3339_png.rf.a81a9026fe64096be121177d3091d74c.jpg",
+    "corrected": true,
+    "card_px": [254, 252],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [149.5, 169.35000610351562],
+      [378.4200134277344, 174.32000732421875],
+      [369.8500061035156, 422.2099914550781],
+      [124.19000244140625, 414.9200134277344]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3259_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3259_png.rf.f613ede4028ef41d1b38e7fe6dd7e33d.jpg",
+    "corrected": true,
+    "card_px": [273, 279],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [165.85000610351562, 176.36000061035156],
+      [418.8999938964844, 163.8000030517578],
+      [439.1499938964844, 433.30999755859375],
+      [177.9199981689453, 443.239990234375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3347_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3347_png.rf.9e7caad609dce2018a25dfac97e3cae0.jpg",
+    "corrected": true,
+    "card_px": [279, 269],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [292.04998779296875, 186.69000244140625],
+      [520.1599731445312, 209.6699981689453],
+      [480.80999755859375, 456.2200012207031],
+      [240.60000610351562, 427.0]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3404_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3404_png.rf.1224af83941bc643d7a980aa34c06318.jpg",
+    "corrected": true,
+    "card_px": [272, 265],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [166.86000061035156, 196.8800048828125],
+      [401.55999755859375, 179.82000732421875],
+      [439.05999755859375, 430.4200134277344],
+      [191.72000122070312, 445.2799987792969]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3358_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3358_png.rf.b49b3644b15b04532c70bb746c212d70.jpg",
+    "corrected": true,
+    "card_px": [272, 263],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [216.3800048828125, 170.75999450683594],
+      [443.6199951171875, 187.0500030517578],
+      [411.4599914550781, 434.05999755859375],
+      [171.19000244140625, 409.6199951171875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3875_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3875_png.rf.71c5dc23a7fcd9e40d494b59a654d8a0.jpg",
+    "corrected": true,
+    "card_px": [315, 305],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [265.1300048828125, 244.6999969482422],
+      [524.4600219726562, 216.4600067138672],
+      [581.0900268554688, 494.2200012207031],
+      [313.7099914550781, 522.2100219726562]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3366_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3366_png.rf.33f403787440a24ebbe281d5c06c81e8.jpg",
+    "corrected": true,
+    "card_px": [245, 255],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [171.0800018310547, 196.25],
+      [402.3999938964844, 192.4600067138672],
+      [415.4700012207031, 442.75],
+      [170.22999572753906, 447.489990234375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3361_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3361_png.rf.09359213007e6718e054828544a26f15.jpg",
+    "corrected": true,
+    "card_px": [324, 296],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [136.10000610351562, 239.5500030517578],
+      [358.5799865722656, 189.3000030517578],
+      [460.9700012207031, 427.8999938964844],
+      [223.74000549316406, 485.4100036621094]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3329_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3329_png.rf.83ffbc851b8b79998031ba18b52e9fd1.jpg",
+    "corrected": true,
+    "card_px": [246, 252],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [116.0199966430664, 213.74000549316406],
+      [346.8800048828125, 209.94000244140625],
+      [356.6099853515625, 459.5899963378906],
+      [110.56999969482422, 462.2200012207031]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3840_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3840_png.rf.29df1d678c717cfb43ad01e44a578695.jpg",
+    "corrected": true,
+    "card_px": [275, 286],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [206.60000610351562, 191.5],
+      [467.3800048828125, 186.0399932861328],
+      [481.92999267578125, 466.20001220703125],
+      [212.77999877929688, 472.75]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3353_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3353_png.rf.66ce8fdc955166d2a261aed15104d47a.jpg",
+    "corrected": true,
+    "card_px": [249, 242],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [269.94000244140625, 144.77000427246094],
+      [499.489990234375, 141.6300048828125],
+      [518.9400024414062, 381.79998779296875],
+      [274.7300109863281, 384.2699890136719]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3343_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3343_png.rf.f2894206464e0791987b5313efd1486e.jpg",
+    "corrected": true,
+    "card_px": [254, 256],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [295.8800048828125, 164.67999267578125],
+      [523.6300048828125, 176.07000732421875],
+      [511.1700134277344, 420.75],
+      [269.4100036621094, 407.0299987792969]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3411_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3411_png.rf.2f4ddc63412e3ff076df35a701a106c0.jpg",
+    "corrected": true,
+    "card_px": [256, 262],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [205.6300048828125, 207.6300048828125],
+      [445.3800048828125, 212.67999267578125],
+      [436.9599914550781, 469.92999267578125],
+      [188.77000427246094, 461.0799865722656]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3869_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3869_png.rf.a33dd137794b0862f0cd1333455b8592.jpg",
+    "corrected": true,
+    "card_px": [287, 290],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [156.97999572753906, 222.47999572753906],
+      [417.8699951171875, 210.1199951171875],
+      [444.4100036621094, 488.3299865722656],
+      [176.80999755859375, 500.2699890136719]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3374_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3374_png.rf.383c4ab4e3c908200abb7ac0486d0b61.jpg",
+    "corrected": true,
+    "card_px": [250, 257],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [182.02999877929688, 180.4499969482422],
+      [411.6700134277344, 169.38999938964844],
+      [432.32000732421875, 419.67999267578125],
+      [187.08999633789062, 426.6300048828125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3873_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3873_png.rf.14c4cce3328ab0e6b0e7152b811ee97a.jpg",
+    "corrected": true,
+    "card_px": [289, 293],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [216.3800048828125, 217.89999389648438],
+      [479.3900146484375, 230.83999633789062],
+      [461.2099914550781, 511.69000244140625],
+      [190.02999877929688, 498.3999938964844]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3375_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3375_png.rf.713fd7735e45e2a0dd3060f402576505.jpg",
+    "corrected": true,
+    "card_px": [247, 249],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [228.8000030517578, 170.97000122070312],
+      [465.19000244140625, 170.97000122070312],
+      [463.5, 420.94000244140625],
+      [217.4199981689453, 416.20001220703125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3834_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3834_png.rf.ee34451398ffa52742a186a681c1be6e.jpg",
+    "corrected": true,
+    "card_px": [276, 286],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [205.13999938964844, 183.32000732421875],
+      [473.92999267578125, 185.22999572753906],
+      [473.92999267578125, 470.2900085449219],
+      [197.5, 466.4800109863281]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3326_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3326_png.rf.3ddbee3dcd11050a622dfa7c5a167217.jpg",
+    "corrected": true,
+    "card_px": [242, 246],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [211.00999450683594, 164.67999267578125],
+      [440.32000732421875, 160.3000030517578],
+      [452.7799987792969, 404.3999938964844],
+      [210.6199951171875, 406.739990234375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3381_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3381_png.rf.0fd1ed0191b68ddabbd68d1049b8de66.jpg",
+    "corrected": true,
+    "card_px": [257, 261],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [257.45001220703125, 183.61000061035156],
+      [493.4200134277344, 176.66000366210938],
+      [514.9099731445312, 432.32000732421875],
+      [263.7799987792969, 437.69000244140625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3890_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3890_png.rf.98d7b7eabe712b47dfb50e14ed1070e9.jpg",
+    "corrected": true,
+    "card_px": [293, 291],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [206.1699981689453, 159.14999389648438],
+      [468.010009765625, 173.74000549316406],
+      [440.510009765625, 450.6300048828125],
+      [174.86000061035156, 433.69000244140625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3378_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3378_png.rf.a9b25ce4be5f8525931956c15c437a83.jpg",
+    "corrected": true,
+    "card_px": [248, 251],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [269.6700134277344, 121.9800033569336],
+      [507.75, 120.72000122070312],
+      [517.8599853515625, 372.2799987792969],
+      [270.1000061035156, 371.6400146484375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3849_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3849_png.rf.76f0894f86157e15426fb9e6d4f9f224.jpg",
+    "corrected": true,
+    "card_px": [296, 295],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [186.63999938964844, 186.14999389648438],
+      [449.8500061035156, 202.77000427246094],
+      [419.57000732421875, 481.9800109863281],
+      [153.63999938964844, 461.6700134277344]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3907_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3907_png.rf.435ab2b7eb49bde73735c562e2145b8e.jpg",
+    "corrected": true,
+    "card_px": [291, 295],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [197.39999389648438, 308.510009765625],
+      [462.5, 299.3999938964844],
+      [488.8599853515625, 583.0999755859375],
+      [214.4600067138672, 594.530029296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3845_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3845_png.rf.d711928bec146a552fc3172a2595a5e1.jpg",
+    "corrected": true,
+    "card_px": [302, 298],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [141.1199951171875, 220.9600067138672],
+      [402.2799987792969, 199.67999267578125],
+      [443.3800048828125, 476.57000732421875],
+      [176.41000366210938, 498.3900146484375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3434_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3434_png.rf.285fb55c140ddade8f7b90052702dcd5.jpg",
+    "corrected": true,
+    "card_px": [254, 258],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [197.9600067138672, 202.4600067138672],
+      [436.4200134277344, 195.80999755859375],
+      [452.7799987792969, 447.6600036621094],
+      [206.5500030517578, 454.30999755859375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3854_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3854_png.rf.db642a45e2989cf55908492b1183d81b.jpg",
+    "corrected": true,
+    "card_px": [287, 295],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [225.38999938964844, 297.2099914550781],
+      [487.6199951171875, 306.4200134277344],
+      [475.3399963378906, 592.5800170898438],
+      [200.35000610351562, 581.1599731445312]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3394_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3394_png.rf.20a5601231eb502b696a0d3ce3c04de3.jpg",
+    "corrected": true,
+    "card_px": [270, 267],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [231.75, 223.11000061035156],
+      [469.82000732421875, 207.6300048828125],
+      [502.2699890136719, 464.8699951171875],
+      [254.5, 474.9800109863281]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3917_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3917_png.rf.0bbf5640da1e57c9fb2bd24a5d66ab36.jpg",
+    "corrected": true,
+    "card_px": [343, 316],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [156.63999938964844, 190.10000610351562],
+      [410.5, 143.4600067138672],
+      [499.8399963378906, 412.3599853515625],
+      [241.25999450683594, 459.8900146484375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3899_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3899_png.rf.6f823aa1629c37509cfbc037fe28e68b.jpg",
+    "corrected": true,
+    "card_px": [368, 324],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [68.05999755859375, 197.0399932861328],
+      [315.1400146484375, 137.05999755859375],
+      [436.2900085449219, 396.3900146484375],
+      [180.7100067138672, 461.2200012207031]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3877_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3877_png.rf.3bb080f0034d9b64d842462005fa4d66.jpg",
+    "corrected": true,
+    "card_px": [290, 291],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [164.10000610351562, 236.00999450683594],
+      [426.6499938964844, 223.6999969482422],
+      [454.6400146484375, 502.17999267578125],
+      [186.6199951171875, 514.969970703125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3896_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3896_png.rf.93e9c6c24b66a264793aef3a65fdf8d6.jpg",
+    "corrected": true,
+    "card_px": [270, 280],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [213.89999389648438, 224.7899932861328],
+      [478.7099914550781, 227.91000366210938],
+      [477.42999267578125, 505.04998779296875],
+      [208.4600067138672, 505.04998779296875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3856_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3856_png.rf.e960a4fef57ca98287afab0b6ddd485d.jpg",
+    "corrected": true,
+    "card_px": [348, 318],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [141.82000732421875, 279.2200012207031],
+      [395.92999267578125, 231.75999450683594],
+      [490.2300109863281, 499.8999938964844],
+      [230.47000122070312, 550.5]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3937_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3937_png.rf.d24040c6505b26a954fcab65a32eab12.jpg",
+    "corrected": true,
+    "card_px": [284, 283],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [102.87999725341797, 184.22000122070312],
+      [366.8299865722656, 181.57000732421875],
+      [387.7300109863281, 450.17999267578125],
+      [120.87999725341797, 465.3699951171875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3878_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3878_png.rf.a033481a2307fdf89f7a5c93d2ae704f.jpg",
+    "corrected": true,
+    "card_px": [269, 281],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [238.41000366210938, 232.17999267578125],
+      [501.1400146484375, 234.6300048828125],
+      [501.7300109863281, 513.2999877929688],
+      [232.47999572753906, 511.07000732421875]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3436_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3436_png.rf.d65ae9ba79e4620b9e56c936849c6759.jpg",
+    "corrected": true,
+    "card_px": [261, 262],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [233.13999938964844, 237.42999267578125],
+      [468.32000732421875, 227.0],
+      [494.5, 481.9200134277344],
+      [247.4499969482422, 489.2799987792969]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3900_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3900_png.rf.62ae5c02d5b63fab669ffeda1c999011.jpg",
+    "corrected": true,
+    "card_px": [290, 288],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [226.0800018310547, 139.97000122070312],
+      [486.9100036621094, 128.4600067138672],
+      [516.3400268554688, 403.70001220703125],
+      [248.0, 416.8500061035156]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3916_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3916_png.rf.c85a804ee4fda8ed270269f8ed193175.jpg",
+    "corrected": true,
+    "card_px": [272, 277],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [261.5799865722656, 167.57000732421875],
+      [522.239990234375, 164.57000732421875],
+      [533.9400024414062, 439.4599914550781],
+      [268.3500061035156, 442.4599914550781]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3947_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3947_png.rf.3539fab6b478246eb554d7728ffeda91.jpg",
+    "corrected": true,
+    "card_px": [444, 471],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [106.76000213623047, 55.04999923706055],
+      [547.1500244140625, 45.939998626708984],
+      [551.0399780273438, 517.5399780273438],
+      [110.0999984741211, 508.7799987792969]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3427_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3427_png.rf.39a681dbf8d13819b12dd0b97cba8c56.jpg",
+    "corrected": true,
+    "card_px": [265, 267],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [197.1999969482422, 201.6199951171875],
+      [430.2099914550781, 213.9499969482422],
+      [407.8800048828125, 468.9800109863281],
+      [164.75, 450.3399963378906]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3920_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3920_png.rf.01502be0184d874b6e6f04b9d5776ebb.jpg",
+    "corrected": true,
+    "card_px": [283, 288],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [116.37000274658203, 127.16000366210938],
+      [374.9200134277344, 112.70999908447266],
+      [399.9599914550781, 384.3599853515625],
+      [136.7899932861328, 400.8299865722656]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3976_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3976_png.rf.27a6daa9ed5a1698a6676553fefb3427.jpg",
+    "corrected": true,
+    "card_px": [454, 464],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [120.95999908447266, 584.3900146484375],
+      [148.72000122070312, 142.1699981689453],
+      [575.489990234375, 157.49000549316406],
+      [547.739990234375, 606.3800048828125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3990_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3990_png.rf.697c3345b43b626a1f5ee3902119e53f.jpg",
+    "corrected": true,
+    "card_px": [374, 378],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [123.76000213623047, 136.7100067138672],
+      [473.44000244140625, 122.31999969482422],
+      [498.3900146484375, 479.20001220703125],
+      [157.33999633789062, 501.1400146484375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3992_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3992_png.rf.1deb5112ed208aee161e3f5e5012e0b5.jpg",
+    "corrected": true,
+    "card_px": [366, 366],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [145.6699981689453, 126.2300033569336],
+      [487.70001220703125, 113.30999755859375],
+      [512.3099975585938, 463.5899963378906],
+      [174.7100067138672, 480.20001220703125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3816_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3816_png.rf.0057e5e9c1e0909d816ceb1a54ce0fa4.jpg",
+    "corrected": true,
+    "card_px": [401, 414],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "valid",
+    "quad": [
+      [115.58000183105469, 111.97000122070312],
+      [498.42999267578125, 113.31999969482422],
+      [512.8800048828125, 523.7100219726562],
+      [111.36000061035156, 525.969970703125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3874_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3874_png.rf.70730499a76127df8e2bb03f63f90c73.jpg",
+    "corrected": true,
+    "card_px": [303, 301],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [204.3000030517578, 231.24000549316406],
+      [466.5299987792969, 209.0500030517578],
+      [507.6400146484375, 489.3399963378906],
+      [238.55999755859375, 510.1300048828125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3908_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3908_png.rf.e6348f2199a88e3ebfd64583cb8bab1e.jpg",
+    "corrected": true,
+    "card_px": [313, 305],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [182.36000061035156, 218.2899932861328],
+      [446.5400085449219, 243.4199981689453],
+      [397.92999267578125, 524.2000122070312],
+      [133.13999938964844, 497.260009765625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3905_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3905_png.rf.b05cf2145a32baea310d45c18a3585c3.jpg",
+    "corrected": true,
+    "card_px": [354, 323],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [175.24000549316406, 257.94000244140625],
+      [434.5, 212.41000366210938],
+      [529.3400268554688, 486.8399963378906],
+      [261.2200012207031, 536.0700073242188]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3904_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3904_png.rf.612ceecdaa9e6fb587a6b60ff37cf61f.jpg",
+    "corrected": true,
+    "card_px": [292, 296],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [136.17999267578125, 272.8699951171875],
+      [401.29998779296875, 260.739990234375],
+      [428.4700012207031, 542.6400146484375],
+      [155.77999877929688, 556.8200073242188]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3886_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3886_png.rf.31a2e2a1a8dfd43ff236a8b065b94cc6.jpg",
+    "corrected": true,
+    "card_px": [298, 293],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [167.6699981689453, 191.97000122070312],
+      [428.3299865722656, 174.72000122070312],
+      [466.1700134277344, 450.8999938964844],
+      [200.07000732421875, 468.5199890136719]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3913_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3913_png.rf.df5964ec7625ba6eeff80b48be8aa4a4.jpg",
+    "corrected": true,
+    "card_px": [327, 308],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [185.02999877929688, 194.49000549316406],
+      [441.20001220703125, 160.05999755859375],
+      [512.3300170898438, 431.0299987792969],
+      [248.80999755859375, 468.8800048828125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3884_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3884_png.rf.dfbd8723d7d20f72258234795f0f2a2d.jpg",
+    "corrected": true,
+    "card_px": [297, 294],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [141.13999938964844, 129.8699951171875],
+      [398.5, 109.19000244140625],
+      [439.1199951171875, 381.6000061035156],
+      [174.33999633789062, 403.3999938964844]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3915_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3915_png.rf.ef35dad6d4f3d6449ba0ab7861e7bb11.jpg",
+    "corrected": true,
+    "card_px": [346, 313],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [156.35000610351562, 121.30999755859375],
+      [407.7099914550781, 168.55999755859375],
+      [317.07000732421875, 435.17999267578125],
+      [61.310001373291016, 385.3999938964844]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3961_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3961_png.rf.7264d5ca1896c2295d1e34757d96ebe9.jpg",
+    "corrected": true,
+    "card_px": [431, 455],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [117.86000061035156, 533.27001953125],
+      [121.75, 95.69999694824219],
+      [540.5800170898438, 87.30000305175781],
+      [549.8300170898438, 542.4099731445312]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3921_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3921_png.rf.7bd7fe7d3a1294ec1530a2347a800870.jpg",
+    "corrected": true,
+    "card_px": [289, 286],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [191.3699951171875, 139.0],
+      [451.2300109863281, 124.88999938964844],
+      [480.44000244140625, 397.8500061035156],
+      [215.5399932861328, 411.45001220703125]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3954_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3954_png.rf.e9b46b2f50aded133fd8687d479ad037.jpg",
+    "corrected": true,
+    "card_px": [473, 491],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [98.23999786376953, 99.86000061035156],
+      [548.530029296875, 75.94000244140625],
+      [571.7999877929688, 567.8099975585938],
+      [112.45999908447266, 564.260009765625]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3982_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3982_png.rf.06f7b6e66c6509edc9be83c1dcd68bfe.jpg",
+    "corrected": true,
+    "card_px": [377, 391],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [147.66000366210938, 132.0500030517578],
+      [511.7099914550781, 132.0500030517578],
+      [511.7099914550781, 523.5],
+      [134.60000610351562, 515.8300170898438]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3928_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3928_png.rf.a99256acc8c5aa0ed7ac4df9b0a98118.jpg",
+    "corrected": true,
+    "card_px": [266, 276],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [229.64999389648438, 136.99000549316406],
+      [491.5, 138.6999969482422],
+      [492.260009765625, 413.25],
+      [225.86000061035156, 409.8399963378906]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3996_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3996_png.rf.7968f5d299d4b42a6eacf38a6867445f.jpg",
+    "corrected": true,
+    "card_px": [399, 415],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [99.41000366210938, 67.18000030517578],
+      [485.739990234375, 78.25],
+      [483.2799987792969, 483.1499938964844],
+      [86.12000274658203, 479.8299865722656]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4001_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4001_png.rf.940a9f2ef280043a750e8f88e6991326.jpg",
+    "corrected": true,
+    "card_px": [440, 431],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [177.1699981689453, 51.66999816894531],
+      [579.239990234375, 68.2699966430664],
+      [526.0900268554688, 483.5199890136719],
+      [138.77999877929688, 451.0400085449219]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_3972_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_3972_png.rf.ab66ba298fb64bef920ce971f2f1ba42.jpg",
+    "corrected": true,
+    "card_px": [436, 450],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [134.41000366210938, 512.239990234375],
+      [141.30999755859375, 68.06999969482422],
+      [560.0599975585938, 70.6500015258789],
+      [570.969970703125, 518.7000122070312]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4013_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4013_png.rf.e8eaa49b9a6f6bf6927826b9aa37c14c.jpg",
+    "corrected": true,
+    "card_px": [370, 390],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [165.47999572753906, 84.01000213623047],
+      [527.6199951171875, 66.94999694824219],
+      [536.4600219726562, 456.9800109863281],
+      [170.9600067138672, 450.3500061035156]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4048_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4048_png.rf.015afd7a116653c7cd6c6f66eb8fbab0.jpg",
+    "corrected": true,
+    "card_px": [402, 436],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [91.95999908447266, 67.80000305175781],
+      [489.44000244140625, 63.130001068115234],
+      [485.5400085449219, 499.7699890136719],
+      [86.51000213623047, 482.2300109863281]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4019_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4019_png.rf.70e2021a16a5ec8d308ad4994c7366bf.jpg",
+    "corrected": true,
+    "card_px": [407, 417],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [142.3300018310547, 123.80000305175781],
+      [531.8300170898438, 105.4800033569336],
+      [549.510009765625, 522.6699829101562],
+      [160.42999267578125, 522.3499755859375]
+    ]
+  },
+  {
+    "id": "victor-5r61a-IMG_4044_png",
+    "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+    "license": "MIT",
+    "source_file": "IMG_4044_png.rf.16498e87d2082a3fd2c0936377dbc3dc.jpg",
+    "corrected": true,
+    "card_px": [401, 422],
+    "dataset": "victor-5r61a_mtg-rqful_1",
+    "split": "test",
+    "quad": [
+      [59.2599983215332, 60.31999969482422],
+      [456.0799865722656, 77.77999877929688],
+      [435.9800109863281, 482.5400085449219],
+      [55.029998779296875, 473.0199890136719]
+    ]
+  }
+]

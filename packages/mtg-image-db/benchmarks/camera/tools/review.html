@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera corpus review</title>
+<style>
+  :root { --bg:#111317; --panel:#1b1e24; --line:#2c313a; --text:#e6e8ec; --muted:#8a919e; --ok:#3fb950; --bad:#f85149; --accent:#d4a72c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui, sans-serif; }
+  header { display:flex; gap:16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:2; flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0; }
+  .meter { font-variant-numeric:tabular-nums; }
+  .meter b.ok { color:var(--ok); }
+  .spacer { flex:1; }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; cursor:pointer; font:inherit; }
+  button:hover { border-color:var(--muted); }
+  button.approve { background:#1f3d27; border-color:var(--ok); }
+  button.reject { background:#3d1f1f; border-color:var(--bad); }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  select, input { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 320px; gap:16px; padding:16px; }
+  .stage { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; align-items:start; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; }
+  figcaption { color:var(--muted); font-size:12px; margin-bottom:6px; }
+  figure img { width:100%; display:block; border-radius:4px; }
+  #crop { transition: transform .15s; }
+  aside { display:flex; flex-direction:column; gap:12px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .status { font-weight:600; text-transform:uppercase; font-size:12px; letter-spacing:.04em; }
+  .status.approved { color:var(--ok); } .status.rejected { color:var(--bad); } .status.pending { color:var(--accent); }
+  .suggest { list-style:none; margin:0; padding:0; max-height:220px; overflow:auto; border:1px solid var(--line); border-radius:6px; }
+  .suggest:empty { display:none; }
+  .suggest li { padding:6px 8px; cursor:pointer; }
+  .suggest li:hover, .suggest li.sel { background:#2a3040; }
+  .muted { color:var(--muted); font-size:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  kbd { background:#262a32; border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:11px; }
+  .strip { display:flex; gap:3px; flex-wrap:wrap; padding:0 16px 16px; }
+  .strip span { width:10px; height:14px; border-radius:2px; background:#3a3f49; cursor:pointer; }
+  .strip span.approved { background:var(--ok); } .strip span.rejected { background:var(--bad); } .strip span.labelled { background:var(--accent); }
+  .strip span.cur { outline:2px solid var(--text); }
+  .mobilebar { display:none; }
+  @media (max-width: 900px) {
+    main { grid-template-columns:1fr; padding:8px 8px 80px; gap:10px; }
+    .stage { grid-template-columns:1fr 1fr; gap:6px; }
+    .stage figure:nth-child(2) { grid-column: 1 / -1; order:3; }
+    figure { padding:4px; } figcaption { font-size:11px; }
+    header { padding:8px; gap:8px; } header h1 { display:none; }
+    kbd, .keys { display:none; }
+    input { font-size:16px; } /* stops iOS zoom on focus */
+    .mobilebar { display:grid; grid-template-columns:1fr 1.4fr 1.4fr 1fr; gap:6px; position:fixed; left:0; right:0; bottom:0; padding:8px 8px calc(8px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); z-index:3; }
+    .mobilebar button { padding:14px 4px; font-size:16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Camera corpus review</h1>
+  <span class="meter" id="meter"></span>
+  <span class="spacer"></span>
+  <label class="muted">Show <select id="filter">
+    <option value="all">all</option><option value="pending">pending</option><option value="approved">approved</option><option value="rejected">rejected</option>
+  </select></label>
+  <button id="export">Write to benchmarks/camera</button>
+</header>
+<main>
+  <section class="stage">
+    <figure><figcaption>Crop: this is what gets committed</figcaption><img id="crop" alt="card crop"></figure>
+    <figure><figcaption>Source photo (context only, not committed)</figcaption><img id="frame" alt="source photo"></figure>
+    <figure><figcaption id="refcap">Scryfall reference for the label</figcaption><img id="ref" alt="Scryfall reference"></figure>
+  </section>
+  <aside>
+    <div class="box">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span id="pos" class="muted"></span><span id="status" class="status"></span>
+      </div>
+      <div class="muted" id="meta"></div>
+    </div>
+    <div class="box">
+      <label for="name">Card name</label>
+      <input id="name" autocomplete="off" placeholder="Type to search Scryfall…">
+      <ul class="suggest" id="suggest"></ul>
+      <div class="muted" id="oracle"></div>
+      <div class="muted" id="ocr"></div>
+    </div>
+    <div class="box">
+      <div class="row">
+        <button id="rotate">Rotate 90° <kbd>R</kbd></button>
+      </div>
+      <div class="row">
+        <button class="approve" id="approve">Approve <kbd>A</kbd></button>
+        <button class="reject" id="reject">Reject <kbd>X</kbd></button>
+      </div>
+      <div class="row">
+        <button id="prev">← Prev</button><button id="next">Next →</button>
+      </div>
+      <p class="muted keys" style="display:none"></p>
+      <p class="muted">Approve means: the crop shows no people or identifying imagery, the card is readable, and the label matches the card (any printing).<br><kbd>←</kbd>/<kbd>→</kbd> navigate · <kbd>/</kbd> edit name</p>
+    </div>
+  </aside>
+</main>
+<div class="strip" id="strip"></div>
+<nav class="mobilebar">
+  <button onclick="cur--; render()">←</button>
+  <button class="reject" onclick="setStatus('rejected')">Reject</button>
+  <button class="approve" id="approve2" onclick="setStatus('approved')">Approve</button>
+  <button onclick="cur++; render()">→</button>
+</nav>
+<script>
+const $ = (id) => document.getElementById(id)
+let candidates = [], prefill = {}, state = {}, order = [], cur = 0, saveTimer, boot = ''
+const sfHeaders = { Accept: 'application/json' }
+
+const entry = (id) => (state[id] ??= {
+  status: 'pending', rotation: 0,
+  name: prefill[id]?.name ?? '', oracle_id: prefill[id]?.oracle_id ?? null,
+})
+
+function save() {
+  clearTimeout(saveTimer)
+  saveTimer = setTimeout(putState, 200)
+}
+
+async function putState() {
+  const r = await fetch('/state', { method: 'PUT', headers: { 'x-boot': boot }, body: JSON.stringify(state) })
+  if (r.status === 409) { alert('The server has newer data. Reloading.'); location.reload() }
+  return r
+}
+
+function visible() {
+  const f = $('filter').value
+  return order.filter((c) => f === 'all' || entry(c.id).status === f)
+}
+
+function render() {
+  const list = visible()
+  if (!list.length) { $('pos').textContent = 'Nothing in this filter'; return }
+  cur = Math.max(0, Math.min(cur, list.length - 1))
+  const c = list[cur], e = entry(c.id)
+  $('crop').src = `/crops/${c.id}.jpg`
+  $('crop').style.transform = `rotate(${e.rotation}deg)`
+  $('frame').src = `/frames/${c.id}.jpg`
+  if (e.oracle_id) {
+    $('ref').src = `/ref?id=${e.oracle_id}`
+    $('ref').style.visibility = 'visible'
+  } else $('ref').style.visibility = 'hidden'
+  $('pos').textContent = `${cur + 1} / ${list.length}`
+  $('status').textContent = e.status; $('status').className = `status ${e.status}`
+  $('meta').textContent = `${c.id} · ${c.license} · ${c.corrected ? 'perspective-corrected' : 'NOT corrected (box crop)'} · card ${c.card_px.join('×')}px in source`
+  if (document.activeElement !== $('name')) $('name').value = e.name
+  $('oracle').textContent = e.oracle_id ? `Oracle ID ${e.oracle_id}` : 'No label yet'
+  $('ocr').textContent = prefill[c.id]?.ocr ? `OCR read: “${prefill[c.id].ocr}”` : ''
+  $('approve').disabled = $('approve2').disabled = !e.oracle_id
+  $('suggest').innerHTML = ''
+  renderMeter(); renderStrip(list, c.id)
+}
+
+function renderMeter() {
+  const ok = candidates.filter((c) => state[c.id]?.status === 'approved' && state[c.id].oracle_id)
+  const ids = new Set(ok.map((c) => state[c.id].oracle_id)).size
+  const rej = candidates.filter((c) => state[c.id]?.status === 'rejected').length
+  $('meter').innerHTML = `Approved <b class="${ok.length >= 50 ? 'ok' : ''}">${ok.length}/50</b> · identities <b class="${ids >= 25 ? 'ok' : ''}">${ids}/25</b> · rejected ${rej} · total ${candidates.length}`
+}
+
+function renderStrip(list, curId) {
+  $('strip').innerHTML = ''
+  list.forEach((c, i) => {
+    const e = entry(c.id), s = document.createElement('span')
+    s.className = [e.status !== 'pending' ? e.status : e.oracle_id ? 'labelled' : '', c.id === curId ? 'cur' : ''].join(' ')
+    s.title = `${i + 1}: ${e.name || c.id}`
+    s.onclick = () => { cur = i; render() }
+    $('strip').append(s)
+  })
+}
+
+function current() { return visible()[cur] }
+function setStatus(status) {
+  const c = current(); if (!c) return
+  const e = entry(c.id)
+  if (status === 'approved' && !e.oracle_id) return
+  e.status = e.status === status ? 'pending' : status
+  save()
+  // In a status filter the item may drop out of view; otherwise advance.
+  if ($('filter').value === 'all' || $('filter').value === e.status) cur++
+  render()
+}
+
+async function choose(name) {
+  const c = current(); if (!c) return
+  const res = await fetch(`https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}`, { headers: sfHeaders })
+  if (!res.ok) return
+  const card = await res.json()
+  Object.assign(entry(c.id), { name: card.name, oracle_id: card.oracle_id ?? card.card_faces?.[0]?.oracle_id ?? null })
+  save(); $('name').blur(); render()
+}
+
+let acTimer, sel = -1
+$('name').addEventListener('input', () => {
+  clearTimeout(acTimer)
+  const q = $('name').value.trim()
+  if (q.length < 2) { $('suggest').innerHTML = ''; return }
+  acTimer = setTimeout(async () => {
+    const res = await fetch(`https://api.scryfall.com/cards/autocomplete?q=${encodeURIComponent(q)}`, { headers: sfHeaders })
+    const { data = [] } = await res.json()
+    sel = -1
+    $('suggest').innerHTML = ''
+    for (const n of data.slice(0, 12)) {
+      const li = document.createElement('li'); li.textContent = n
+      li.onmousedown = (ev) => { ev.preventDefault(); choose(n) }
+      $('suggest').append(li)
+    }
+  }, 200)
+})
+$('name').addEventListener('keydown', (ev) => {
+  const items = [...$('suggest').children]
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    ev.preventDefault()
+    sel = (sel + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
+    items.forEach((li, i) => li.classList.toggle('sel', i === sel))
+  } else if (ev.key === 'Enter') {
+    ev.preventDefault()
+    const pick = items[sel] ?? items[0]
+    choose(pick ? pick.textContent : $('name').value.trim())
+  } else if (ev.key === 'Escape') { $('name').blur(); render() }
+  ev.stopPropagation()
+})
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.metaKey || ev.ctrlKey) return
+  const k = ev.key.toLowerCase()
+  if (k === 'arrowright') { cur++; render() }
+  else if (k === 'arrowleft') { cur--; render() }
+  else if (k === 'a') setStatus('approved')
+  else if (k === 'x') setStatus('rejected')
+  else if (k === 'r') $('rotate').click()
+  else if (k === '/') { ev.preventDefault(); $('name').focus(); $('name').select() }
+})
+$('approve').onclick = () => setStatus('approved')
+$('reject').onclick = () => setStatus('rejected')
+$('next').onclick = () => { cur++; render() }
+$('prev').onclick = () => { cur--; render() }
+$('rotate').onclick = () => { const c = current(); if (!c) return; const e = entry(c.id); e.rotation = (e.rotation + 90) % 360; save(); render() }
+$('filter').onchange = () => { cur = 0; render() }
+$('export').onclick = async () => {
+  clearTimeout(saveTimer)
+  if ((await putState()).status === 409) return
+  const r = await (await fetch('/export', { method: 'POST' })).json()
+  alert(r.error ? `Export failed: ${r.error}` : `Wrote ${r.samples} crops across ${r.identities} identities to benchmarks/camera.`)
+}
+
+fetch('/data').then((r) => r.json()).then((d) => {
+  candidates = d.candidates; prefill = d.prefill; state = d.state; boot = d.boot
+  // Prefilled first: fastest path to 50.
+  order = [...candidates].sort((a, b) => (prefill[b.id]?.oracle_id ? 1 : 0) - (prefill[a.id]?.oracle_id ? 1 : 0))
+  render()
+})
+</script>
+</body>
+</html>

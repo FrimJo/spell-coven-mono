@@ -1,0 +1,98 @@
+0	Myra the Magnificent
+1	Gemstone Caverns
+2	Questing Druid
+3	Jeweled Lotus
+4	Doomsday
+5	Flooded Grove
+6	Apex Devastator
+7	Phyrexian Metamorph
+8	Talisman of Creativity
+9	Reliquary Tower
+10	Thousand-Year Storm
+11	Brainstorm
+12	Seat of the Synod
+13	Steam Vents
+14	Expressive Iteration
+15	Island
+16	Impending Flux
+17	Mountain
+18	Three Visits
+19	Bala Ged Recovery
+20	Hushwood Verge
+21	Night of the Sweets' Revenge
+22	Three Visits
+23	Woodland Cemetery
+24	Berserk
+25	Umara Raptor
+26	Psychosis Crawler
+27	Swiftfoot Boots
+28	Watery Grave
+29	Shadowspear
+30	Undergrowth Stadium
+31	Malakir Rebirth
+32	Malakir Rebirth
+33	Arid Mesa
+34	Commander's Plate
+35	Valgavoth, Terror Eater
+36	Helix Pinnacle
+37	Triskaidekaphile
+38	Overgrown Farmland
+39	Baldur's Gate
+40	Magical Hack
+41	Island
+42	Memory Lapse
+43	Island
+44	Dandân
+45	Lonely Sandbar
+46	Inspiring Overseer
+47	Pernicious Deed
+48	Exemplar of Light
+49	Bolas's Citadel
+50	Raise the Past
+51	Hopeful Initiate
+52	Intruder Alarm
+53	Homunculus Horde
+54	Rite of Replication
+55	Intruder Alarm
+56	Jace Beleren
+57	Snow-Covered Swamp
+58	Archon of Cruelty
+59	Snow-Covered Mountain
+60	Past in Flames
+61	Wish
+62	Gut Shot
+63	Etali, Primal Storm
+64	Chandra, Flameshaper
+65	Past in Flames
+66	Mossborn Hydra
+67	Ancient Stirrings
+68	Overwhelming Stampede
+69	Tarnation Vista
+70	Shuko
+71	Expressive Iteration
+72	Empty the Warrens
+73	Island
+74	Satya, Aetherflux Genius
+75	Great Furnace
+76	Floodfarm Verge
+77	Exotic Orchard
+78	Enduring Ideal
+79	Island
+80	Memory Lapse
+81	Island
+82	Magical Hack
+83	Portent
+84	Zndrsplt, Eye of Wisdom
+85	Slicer, Hired Muscle
+86	Compulsive Research
+87	Dimir House Guard
+88	Phyrexian Metamorph
+89	Talisman of Conviction
+90	Commander's Plate
+91	Manamorphose
+92	Secure the Wastes
+93	In the Trenches
+94	The Ozolith
+95	Maze's End
+96	Shrine
+97	Magical Hack
