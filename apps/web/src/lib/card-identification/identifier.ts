@@ -82,11 +82,24 @@ export function createCardIdentifier({
     else request.reject(new Error(data.error))
   }
 
+  // A worker that dies (script failed to load, uncaught error) answers no one:
+  // fail what is pending and start a new worker on the next request.
+  const handleCrash = (event: ErrorEvent) => {
+    event.preventDefault()
+    const error = event.message || 'Card identification worker crashed'
+    worker?.terminate()
+    worker = null
+    for (const request of pending.values()) request.reject(new Error(error))
+    pending.clear()
+    setStatus({ state: 'error', error })
+  }
+
   return {
     identifyCard(crop) {
       if (!worker) {
         worker = createWorker()
         worker.onmessage = handleMessage
+        worker.onerror = handleCrash
       }
       // The worker retries a failed load on the next request.
       if (status.state === 'idle' || status.state === 'error')

@@ -32,14 +32,14 @@ async function loadMatcher() {
     dataset: { loaded: 0, total: 0 },
     model: { loaded: 0, total: 0 },
   }
+  // Totals grow as files announce their sizes; never let progress go back.
+  let progress = 0
   const report = (part: keyof typeof bytes, loaded: number, total: number) => {
     bytes[part] = { loaded, total }
     const all = bytes.dataset.total + bytes.model.total
     const done = bytes.dataset.loaded + bytes.model.loaded
-    post({
-      type: 'status',
-      status: { state: 'loading', progress: all === 0 ? 0 : done / all },
-    })
+    progress = Math.max(progress, all === 0 ? 0 : done / all)
+    post({ type: 'status', status: { state: 'loading', progress } })
   }
   const dataset = await loadDataset({
     channelUrl,
@@ -58,7 +58,9 @@ function toPixels(image: CardCrop): Pixels {
     const context = canvas.getContext('2d')
     if (!context) throw new Error('OffscreenCanvas 2D context is unavailable')
     context.drawImage(image, 0, 0)
-    image = context.getImageData(0, 0, image.width, image.height)
+    // This is the worker's own copy of the bitmap; free it now.
+    image.close()
+    image = context.getImageData(0, 0, canvas.width, canvas.height)
   }
   return {
     data: image.data,

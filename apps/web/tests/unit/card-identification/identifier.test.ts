@@ -10,6 +10,8 @@ import { describe, expect, it } from 'vitest'
 function createFakeWorker() {
   const posted: WorkerRequest[] = []
   let onmessage: ((event: MessageEvent<WorkerResponse>) => void) | null = null
+  let onerror: ((event: ErrorEvent) => void) | null = null
+  let terminated = false
   const worker = {
     postMessage: (message: WorkerRequest) => posted.push(message),
     set onmessage(handler: typeof onmessage) {
@@ -18,11 +20,27 @@ function createFakeWorker() {
     get onmessage() {
       return onmessage
     },
-    terminate: () => {},
+    set onerror(handler: typeof onerror) {
+      onerror = handler
+    },
+    get onerror() {
+      return onerror
+    },
+    terminate: () => {
+      terminated = true
+    },
   }
   const reply = (message: WorkerResponse) =>
     onmessage?.(new MessageEvent('message', { data: message }))
-  return { worker: worker as unknown as Worker, posted, reply }
+  const crash = (message: string) =>
+    onerror?.({ message, preventDefault: () => {} } as ErrorEvent)
+  return {
+    worker: worker as unknown as Worker,
+    posted,
+    reply,
+    crash,
+    isTerminated: () => terminated,
+  }
 }
 
 // jsdom has no ImageData; the identifier only passes the crop through.
@@ -101,5 +119,27 @@ describe('createCardIdentifier', () => {
       state: 'error',
       error: 'Dataset file does not match its published hash',
     })
+  })
+
+  it('fails pending identifications and starts a fresh worker after a crash', async () => {
+    const workers = [createFakeWorker(), createFakeWorker()]
+    let created = 0
+    const identifier = createCardIdentifier({
+      createWorker: () => workers[created++]!.worker,
+    })
+
+    const first = identifier.identifyCard(crop())
+    workers[0]!.crash('Failed to load worker script')
+
+    await expect(first).rejects.toThrow('Failed to load worker script')
+    expect(identifier.getStatus()).toEqual({
+      state: 'error',
+      error: 'Failed to load worker script',
+    })
+    expect(workers[0]!.isTerminated()).toBe(true)
+
+    void identifier.identifyCard(crop())
+    expect(created).toBe(2)
+    expect(workers[1]!.posted).toHaveLength(1)
   })
 })
