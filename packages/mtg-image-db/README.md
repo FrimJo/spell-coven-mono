@@ -19,7 +19,7 @@ Downloads exit non-zero if any image failed. Embedding fails, writing nothing, i
 
 Record selection keeps cards that exist on paper and have a real scan. Art-series cards and Scryfall placeholder images are excluded. An image shared by several identities (for example the "reverse face not yet available" placeholder) is dropped, and duplicate images of one identity are kept once.
 
-The canonical preprocessing contract is RGB, 1.5 contrast, black contain-padding, bicubic resize to 224×224, then the pinned CLIP ViT-B/32 processor. Embeddings are computed in fp32 on every device. OpenAI CLIP is pinned to commit `a1d48620a6f657fc6e0f0f4f99475b83e595c2e9`; the build records the installed versions and validation rejects any other CLIP commit.
+The canonical preprocessing contract is RGB, 1.5 contrast, black contain-padding, bicubic resize to 224×224, then the pinned CLIP ViT-B/32 processor. Embeddings are computed in fp32 on every device. OpenAI CLIP is pinned to commit `d05afc436d78f1c48dc0dbf8e5980a9d471f35f6`; the build records the installed versions and validation rejects any other CLIP commit.
 
 ## Browser contract v2
 
