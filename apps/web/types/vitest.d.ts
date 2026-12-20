@@ -45,7 +45,7 @@ declare module 'vitest' {
   }
 
   export interface It {
-    (name: string, fn: TestCallback): void
+    (name: string, fn: TestCallback, timeout?: number): void
     skip: (name: string, fn: TestCallback) => void
   }
 
@@ -70,10 +70,15 @@ declare module 'vitest' {
     toHaveBeenCalledWith(...args: unknown[]): void
     toHaveBeenCalledTimes(times: number): void
     toThrow(message?: string | RegExp): void
+    toBeCloseTo(expected: number, digits?: number): void
+    toBeGreaterThanOrEqual(expected: number): void
+    toBeLessThanOrEqual(expected: number): void
+    toBeInstanceOf(constructor: unknown): void
+    toMatchObject(expected: Record<string, unknown>): void
     [matcher: string]: unknown
     not: Assertion<T>
-    resolves: Assertion<T>
-    rejects: Assertion<T>
+    resolves: Assertion<Awaited<T>>
+    rejects: Assertion<unknown>
   }
 
   export interface ExpectStatic {

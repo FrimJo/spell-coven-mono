@@ -9,6 +9,7 @@
     "build": "bun run with-env -- vite build",
     "serve": "bun run with-env -- vite preview",
     "test": "bun run vitest run",
+    "test:parity": "bun run vitest run --config vitest.parity.config.ts",
     "format": "prettier --check . --ignore-path ./.prettierignore --ignore-path ../../.prettierignore --ignore-path ./.gitignore --ignore-path ../../.gitignore",
     "format:fix": "prettier --write . --ignore-path ./.prettierignore --ignore-path ../../.prettierignore --ignore-path ./.gitignore --ignore-path ../../.gitignore",
     "lint": "bun run eslint . --max-warnings 0",
@@ -23,6 +24,7 @@
     "e2e:torture:ui": "bun run playwright test --project=torture --ui"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "@repo/observability": "workspace:*",
     "@repo/ui": "workspace:*",
     "@sentry/react": "^10.38.0",
