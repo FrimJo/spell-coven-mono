@@ -1,3 +1,4 @@
+import type { CardStillRequest } from '@/lib/card-still/exchange'
 import type { Track } from 'livekit-client'
 
 export type MediaConnectionState =
@@ -109,4 +110,13 @@ export interface RoomMediaSessionState {
   phoneCameras: Map<string, RemoteMediaParticipant>
   lastError: Error | null
   lastDisconnectReason: string | null
+}
+
+/** Room media state plus the actions consumers can take on it. */
+export interface RoomMedia extends RoomMediaSessionState {
+  /**
+   * Get a card still for a point in a video tile (own camera, a remote
+   * player's, or a paired phone's). `null` if no image could be made.
+   */
+  requestCardStill: (request: CardStillRequest) => Promise<Blob | null>
 }

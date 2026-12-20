@@ -75,6 +75,10 @@ export default defineConfig(({ mode: mode }) => {
     build: {
       sourcemap: true,
     },
+    // The card identification worker code-splits transformers.js.
+    worker: {
+      format: 'es',
+    },
     define: {
       __VERCEL_ENV__: JSON.stringify(
         process.env.VERCEL_ENV ?? process.env.VITE_VERCEL_ENV ?? null,
