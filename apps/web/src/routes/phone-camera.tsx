@@ -27,7 +27,10 @@ import { Button } from '@repo/ui/components/button'
 import { Toaster } from '@repo/ui/components/sonner'
 
 import { createBrowserCardStillMedia } from '../lib/card-still/browser-media.js'
-import { createCardStillResponder } from '../lib/card-still/exchange.js'
+import {
+  cardStillCapturedMessage,
+  createCardStillResponder,
+} from '../lib/card-still/exchange.js'
 import { createLiveKitCardStillTransport } from '../lib/card-still/livekit-transport.js'
 import { createPhoneSessionId, sha256Hex } from '../lib/phone-camera-pairing.js'
 
@@ -243,7 +246,7 @@ function PhoneCameraPage() {
           transport: createLiveKitCardStillTransport(room),
           media: createBrowserCardStillMedia(),
           notifyCaptured: (requesterName) => {
-            toast(`${requesterName} identified a card on your camera`)
+            toast(cardStillCapturedMessage(requesterName))
           },
           isOwnCaller: (caller) => caller === desktopSessionId,
         })

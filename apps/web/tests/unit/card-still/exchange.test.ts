@@ -213,4 +213,26 @@ describe('card still fallback to the received frame', () => {
       }),
     ).resolves.toBeNull()
   })
+
+  it('resolves null when the received track never delivers a frame', async () => {
+    vi.useFakeTimers()
+    try {
+      const room = createFakeRoom([ALICE, BOB])
+      const requester = createCardStillRequester({
+        transport: room.transportFor('alice'),
+        media: createFakeMedia({ hangFrame: true }),
+      })
+
+      const pending = requester.requestCardStill({
+        participantIdentity: 'bob',
+        trackSid: 'TR_bob_cam',
+        point: CENTER,
+      })
+      await vi.advanceTimersByTimeAsync(5_000)
+
+      await expect(pending).resolves.toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

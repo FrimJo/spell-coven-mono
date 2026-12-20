@@ -7,6 +7,7 @@ import {
   captureAppException,
   startAppSpan,
 } from '@/integrations/sentry/reporting'
+import { cardStillCapturedMessage } from '@/lib/card-still/exchange'
 import { createLiveKitMediaAdapter } from '@/lib/media/livekit-adapter'
 import { api } from '@convex/_generated/api'
 import { useAction } from 'convex/react'
@@ -72,7 +73,7 @@ export function useRoomMediaSession({
         }
       },
       onCardStillCaptured: (requesterName) => {
-        toast(`${requesterName} identified a card on your camera`)
+        toast(cardStillCapturedMessage(requesterName))
       },
     })
     adapterRef.current = adapter

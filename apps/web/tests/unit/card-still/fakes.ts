@@ -89,6 +89,8 @@ interface FakeMediaOptions {
   photoDelayMs?: number
   failPhoto?: boolean
   failFrame?: boolean
+  /** The received track never delivers a frame. */
+  hangFrame?: boolean
 }
 
 /**
@@ -101,6 +103,7 @@ export function createFakeMedia({
   photoDelayMs = 0,
   failPhoto = false,
   failFrame = false,
+  hangFrame = false,
 }: FakeMediaOptions = {}): CardStillMedia {
   const image = (
     kind: string,
@@ -123,6 +126,7 @@ export function createFakeMedia({
     },
     async grabFrame(track) {
       if (failFrame) throw new Error('grab failed')
+      if (hangFrame) await new Promise<never>(() => {})
       return image('frame', track, frameSize)
     },
     async encodeRegion(captured, region) {

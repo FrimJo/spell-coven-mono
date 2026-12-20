@@ -107,11 +107,23 @@ export function createCardStillRequester({
     },
   )
 
+  const isOwnCamera = (request: CardStillRequest) =>
+    request.participantIdentity === transport.localIdentity()
+
+  /** The track behind the tile, as this client has it. */
+  const trackFor = (request: CardStillRequest) =>
+    isOwnCamera(request)
+      ? transport.localVideoTrack(request.trackSid)
+      : transport.remoteVideoTrack(
+          request.participantIdentity,
+          request.trackSid,
+        )
+
   async function stillFromOwner(
     request: CardStillRequest,
   ): Promise<Blob | undefined> {
-    if (request.participantIdentity === transport.localIdentity()) {
-      const track = transport.localVideoTrack(request.trackSid)
+    if (isOwnCamera(request)) {
+      const track = trackFor(request)
       if (!track) return undefined
       return cutRegion(media, await media.captureStill(track), request.point)
     }
@@ -141,35 +153,22 @@ export function createCardStillRequester({
 
   async function stillFromReceivedFrame(
     request: CardStillRequest,
-  ): Promise<Blob | null> {
-    const track =
-      request.participantIdentity === transport.localIdentity()
-        ? transport.localVideoTrack(request.trackSid)
-        : transport.remoteVideoTrack(
-            request.participantIdentity,
-            request.trackSid,
-          )
-    if (!track) return null
-    try {
-      return await cutRegion(media, await media.grabFrame(track), request.point)
-    } catch {
-      return null
-    }
+  ): Promise<Blob | undefined> {
+    const track = trackFor(request)
+    if (!track) return undefined
+    return cutRegion(media, await media.grabFrame(track), request.point)
   }
 
   return {
     async requestCardStill(request) {
-      let timeOut = () => {}
-      const timedOut = new Promise<undefined>((resolve) => {
-        timeOut = () => resolve(undefined)
-      })
-      const timer = setTimeout(timeOut, timeoutMs)
-      const still = await Promise.race([
-        stillFromOwner(request).catch(() => undefined),
-        timedOut,
-      ])
-      clearTimeout(timer)
-      return still ?? stillFromReceivedFrame(request)
+      const still = await withTimeout(stillFromOwner(request), timeoutMs)
+      // The received track may deliver no frame (paused or muted), so the
+      // fallback is time-limited too.
+      return (
+        still ??
+        (await withTimeout(stillFromReceivedFrame(request), timeoutMs)) ??
+        null
+      )
     },
     dispose() {
       stopHandlingStills()
@@ -211,6 +210,28 @@ export function createCardStillResponder({
     const still = await cutRegion(media, image, request.point)
     await transport.sendStill(callerIdentity, request.requestId, still)
   })
+}
+
+/** Text of the toast that tells a camera owner a card still was taken. */
+export function cardStillCapturedMessage(requesterName: string): string {
+  return `${requesterName} identified a card on your camera`
+}
+
+/** Resolves `undefined` if `promise` rejects or takes longer than `ms`. */
+async function withTimeout<T>(
+  promise: Promise<T | undefined>,
+  ms: number,
+): Promise<T | undefined> {
+  let timeOut = () => {}
+  const timedOut = new Promise<undefined>((resolve) => {
+    timeOut = () => resolve(undefined)
+  })
+  const timer = setTimeout(timeOut, ms)
+  try {
+    return await Promise.race([promise.catch(() => undefined), timedOut])
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 function cutRegion(
