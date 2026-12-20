@@ -12,3 +12,5 @@ Create `manifest.json` beside the images:
 ```
 
 `make benchmark` runs every crop through the browser pipeline (`scripts/browser_pipeline.mjs`) and blocks publication below 80% top-1 or 95% top-5 identity accuracy. Results record a fingerprint of this manifest and every image, plus the rank and top-5 candidates of each miss.
+
+The crops are upright 488x680 card images cut at the card edge. `tools/` regenerates them from the Roboflow sources and the recorded review (see `tools/README.md`).
