@@ -35,6 +35,7 @@ declare interface ViMocker {
   useRealTimers(): void
   useFakeTimers(): void
   advanceTimersByTime(milliseconds: number): void
+  advanceTimersByTimeAsync(milliseconds: number): Promise<void>
   spyOn<T, K extends keyof T>(object: T, method: K): MockInstance
 }
 

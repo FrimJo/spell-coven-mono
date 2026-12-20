@@ -20,10 +20,15 @@ import {
   Smartphone,
   XCircle,
 } from 'lucide-react'
+import { toast } from 'sonner'
 import { z } from 'zod'
 
 import { Button } from '@repo/ui/components/button'
+import { Toaster } from '@repo/ui/components/sonner'
 
+import { createBrowserCardStillMedia } from '../lib/card-still/browser-media.js'
+import { createCardStillResponder } from '../lib/card-still/exchange.js'
+import { createLiveKitCardStillTransport } from '../lib/card-still/livekit-transport.js'
 import { createPhoneSessionId, sha256Hex } from '../lib/phone-camera-pairing.js'
 
 const phoneCameraSearchSchema = z.object({
@@ -231,6 +236,17 @@ function PhoneCameraPage() {
           .on(RoomEvent.Disconnected, () => setStatus('disconnected'))
 
         await room.connect(serverUrl, token)
+        // Answer card still requests for this camera. The room is discarded
+        // on stop, which also drops this handler.
+        const { desktopSessionId } = pairingInfo
+        createCardStillResponder({
+          transport: createLiveKitCardStillTransport(room),
+          media: createBrowserCardStillMedia(),
+          notifyCaptured: (requesterName) => {
+            toast(`${requesterName} identified a card on your camera`)
+          },
+          isOwnCaller: (caller) => caller === desktopSessionId,
+        })
         await room.localParticipant.publishTrack(track, {
           source: Track.Source.Camera,
           name: 'phone-camera',
@@ -264,6 +280,7 @@ function PhoneCameraPage() {
 
   return (
     <main className="bg-surface-0 flex min-h-screen items-center justify-center p-4 text-white">
+      <Toaster />
       <section className="border-surface-2 bg-surface-1 flex w-full max-w-md flex-col gap-5 rounded-lg border p-5 shadow-xl">
         <div className="flex items-center gap-3">
           <div className="bg-brand/20 flex size-11 items-center justify-center rounded-lg">

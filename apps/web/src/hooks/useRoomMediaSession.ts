@@ -1,6 +1,7 @@
+import type { CardStillRequest } from '@/lib/card-still/exchange'
 import type { LiveKitMediaAdapter } from '@/lib/media/livekit-adapter'
-import type { RoomMediaSessionState } from '@/types/media-session'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import type { RoomMedia, RoomMediaSessionState } from '@/types/media-session'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useMediaStreams } from '@/contexts/MediaStreamContext'
 import {
   captureAppException,
@@ -9,6 +10,7 @@ import {
 import { createLiveKitMediaAdapter } from '@/lib/media/livekit-adapter'
 import { api } from '@convex/_generated/api'
 import { useAction } from 'convex/react'
+import { toast } from 'sonner'
 
 function createEmptyRoomMediaSessionState(): RoomMediaSessionState {
   return {
@@ -36,7 +38,7 @@ export function useRoomMediaSession({
   roomId,
   sessionId,
   enabled,
-}: UseRoomMediaSessionOptions): RoomMediaSessionState {
+}: UseRoomMediaSessionOptions): RoomMedia {
   const issueLiveKitToken = useAction(api.mediaActions.issueLiveKitToken)
   const adapterRef = useRef<LiveKitMediaAdapter | null>(null)
   const [state, setState] = useState<RoomMediaSessionState>(
@@ -68,6 +70,9 @@ export function useRoomMediaSession({
         if (!cancelled) {
           setState(nextState)
         }
+      },
+      onCardStillCaptured: (requesterName) => {
+        toast(`${requesterName} identified a card on your camera`)
       },
     })
     adapterRef.current = adapter
@@ -122,5 +127,14 @@ export function useRoomMediaSession({
       .catch(reportError)
   }, [canSync, audioEnabled, selectedAudioInputDeviceId, reportError])
 
-  return state
+  const requestCardStill = useCallback(
+    async (request: CardStillRequest) =>
+      (await adapterRef.current?.requestCardStill(request)) ?? null,
+    [],
+  )
+
+  return useMemo(
+    () => ({ ...state, requestCardStill }),
+    [state, requestCardStill],
+  )
 }

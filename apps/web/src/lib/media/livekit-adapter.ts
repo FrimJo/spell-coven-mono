@@ -1,3 +1,4 @@
+import type { CardStillRequest } from '@/lib/card-still/exchange'
 import type {
   LocalMediaState,
   MediaConnectionState,
@@ -18,6 +19,12 @@ import {
   captureAppException,
   startAppSpan,
 } from '@/integrations/sentry/reporting'
+import { createBrowserCardStillMedia } from '@/lib/card-still/browser-media'
+import {
+  createCardStillRequester,
+  createCardStillResponder,
+} from '@/lib/card-still/exchange'
+import { createLiveKitCardStillTransport } from '@/lib/card-still/livekit-transport'
 import {
   ConnectionState,
   Room as LiveKitRoom,
@@ -40,11 +47,15 @@ export interface LiveKitMediaAdapter {
     enabled: boolean,
     deviceId?: string | null,
   ) => Promise<void>
+  /** Ask a camera owner (or our own camera) for a card still. */
+  requestCardStill: (request: CardStillRequest) => Promise<Blob | null>
 }
 
 interface LiveKitMediaAdapterOptions {
   sessionId: string
   onStateChange: SessionListener
+  /** Another player took a card still from our camera. */
+  onCardStillCaptured: (requesterName: string) => void
 }
 
 function emptyTrackState(): MediaTrackState {
@@ -128,6 +139,7 @@ function mapRemoteParticipant(
 export function createLiveKitMediaAdapter({
   sessionId,
   onStateChange,
+  onCardStillCaptured,
 }: LiveKitMediaAdapterOptions): LiveKitMediaAdapter {
   const room: Room = new LiveKitRoom({
     adaptiveStream: true,
@@ -139,6 +151,18 @@ export function createLiveKitMediaAdapter({
 
   let lastError: Error | null = null
   let lastDisconnectReason: string | null = null
+
+  const cardStillTransport = createLiveKitCardStillTransport(room)
+  const cardStillMedia = createBrowserCardStillMedia()
+  const cardStillRequester = createCardStillRequester({
+    transport: cardStillTransport,
+    media: cardStillMedia,
+  })
+  const stopAnsweringCardStills = createCardStillResponder({
+    transport: cardStillTransport,
+    media: cardStillMedia,
+    notifyCaptured: onCardStillCaptured,
+  })
 
   const trackConfig = {
     camera: {
@@ -333,6 +357,8 @@ export function createLiveKitMediaAdapter({
       for (const publication of room.localParticipant.trackPublications.values()) {
         publication.track?.detach()
       }
+      cardStillRequester.dispose()
+      stopAnsweringCardStills()
       room.disconnect()
       emitState()
     },
@@ -340,5 +366,9 @@ export function createLiveKitMediaAdapter({
       setLocalTrackEnabled('camera', enabled, deviceId),
     setMicrophoneEnabled: (enabled, deviceId) =>
       setLocalTrackEnabled('microphone', enabled, deviceId),
+    requestCardStill: (request) =>
+      startAppSpan({ name: 'Request card still', op: 'media.card_still' }, () =>
+        cardStillRequester.requestCardStill(request),
+      ),
   }
 }
