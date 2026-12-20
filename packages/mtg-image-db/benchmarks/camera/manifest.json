@@ -1,0 +1,1221 @@
+{
+  "schema_version": 1,
+  "samples": [
+    {
+      "file": "crop-001.jpg",
+      "identity_id": "a58ee84f-1d9c-4924-b7b1-14a9b2ba3b98",
+      "name": "Umara Raptor",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3442_png.rf.5e0b70e70791c2337e32b8b513345cfb.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-002.jpg",
+      "identity_id": "0ffce5e0-6b1d-4d1a-9318-1a1a219df532",
+      "name": "Glaring Fleshraker",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3477_png.rf.8d2c5655b97331aa336378e05508ee6b.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-003.jpg",
+      "identity_id": "337533fb-2783-493c-856f-c41a83cca443",
+      "name": "Vedalken Certarch",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3445_png.rf.0891bda54b3e9c7dc163e71d6abc902b.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-004.jpg",
+      "identity_id": "075fd933-689c-4199-85bd-e7994d936145",
+      "name": "Fortress Crab",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3960_png.rf.4828b182ba2ce53951be3fe275ed5456.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-005.jpg",
+      "identity_id": "b1af4207-e546-4bde-950b-3234dfffe278",
+      "name": "Frenetic Sliver",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3471_png.rf.0853c84ca6f3c5150c01ea45fceff218.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-006.jpg",
+      "identity_id": "9ddc5a06-b4e1-459a-9e39-7cd1aa994fe1",
+      "name": "Helix Pinnacle",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4018_png.rf.d030165af733413ee1460cb0d1569670.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-007.jpg",
+      "identity_id": "cae166de-e681-40a0-83a8-3c17cf40e2fc",
+      "name": "Commander's Plate",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3526_png.rf.a390a8c85636ca83639341e105302b8c.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-008.jpg",
+      "identity_id": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+      "name": "Swiftfoot Boots",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3479_png.rf.3cbbd69d99efab9afb721dcc31a52bcd.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-009.jpg",
+      "identity_id": "8b27326f-e7b8-4a4d-b589-df459246d19a",
+      "name": "Shadowspear",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3505_png.rf.7912b1744f124729126a9904a7ad4a42.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-010.jpg",
+      "identity_id": "fc9ec820-4245-4a96-b009-5308a818ca58",
+      "name": "Watery Grave",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3504_png.rf.c9a6a9686d8338f6ca58c785298bce48.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-011.jpg",
+      "identity_id": "b2347910-d6c6-4681-8316-7ef27056485c",
+      "name": "Secure the Wastes",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4011_png.rf.4160f7f6d2aedb92281ae5f815dd7676.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-012.jpg",
+      "identity_id": "cae3ec72-436d-4086-9dcb-17b3d92ad5c4",
+      "name": "Valgavoth, Terror Eater",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3528_png.rf.5ef99adc1dfd4cb236ce63d3001a097a.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-013.jpg",
+      "identity_id": "c5acf2a5-40f4-433d-a74d-1cb56c521464",
+      "name": "Arid Mesa",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3524_png.rf.edbdf015050ed8918d11fc56cebac7af.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-014.jpg",
+      "identity_id": "ef238ba8-acf0-4e62-9abd-5291886a32e8",
+      "name": "Triskaidekaphile",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3544_png.rf.9d7d66f204c66f466e7d212da9e65330.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-015.jpg",
+      "identity_id": "6df7f4b4-a3a8-44d0-845f-84304bf6a3f8",
+      "name": "Keleth, Sunmane Familiar",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3547_png.rf.67ff0d89bf16486a578167198bb29d2d.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-016.jpg",
+      "identity_id": "9ddc5a06-b4e1-459a-9e39-7cd1aa994fe1",
+      "name": "Helix Pinnacle",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3540_png.rf.05c0a532af6544bd902e66f5fe8b3af3.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-017.jpg",
+      "identity_id": "6858702a-e563-4dcb-a50d-65406cea7c86",
+      "name": "Liliana's Contract",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4041_png.rf.dda03e56c7c62f66c381b4978cc5c288.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-018.jpg",
+      "identity_id": "2876e74f-a242-4995-9702-0b737a1ab67a",
+      "name": "Psychosis Crawler",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3467_png.rf.17cb86317b3793a9258b84a649eb9d07.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-019.jpg",
+      "identity_id": "9f95027a-5f04-48b4-99a0-8913be3a520a",
+      "name": "Selective Obliteration",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3532_png.rf.9f1c76b34cb35d83ea37aefe013056c4.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-020.jpg",
+      "identity_id": "cba229fa-9035-405b-b091-3798898a37ee",
+      "name": "Magical Hack",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4036_png.rf.cae18e3efd3f9d711ae4b6f6d8780abe.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-021.jpg",
+      "identity_id": "7c69f718-acc8-4851-8e5d-0cbaaa86192c",
+      "name": "Undergrowth Stadium",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3508_png.rf.31fd4ec63dd4899779bf2098d94a9d7d.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-022.jpg",
+      "identity_id": "42bb7ea9-f6e4-4551-8d93-3b1eae84b865",
+      "name": "Clever Concealment",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4045_png.rf.d530982c0cfdfc3b916c8cd769636b02.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-023.jpg",
+      "identity_id": "65114758-9a75-43a7-96e8-0aa68faa6b24",
+      "name": "Isshin, Two Heavens as One",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3651_png.rf.22d48d6aba4d10c4ebbbf2b6df41859f.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-024.jpg",
+      "identity_id": "cba229fa-9035-405b-b091-3798898a37ee",
+      "name": "Magical Hack",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3568_png.rf.248c3f9f3de4e28fa972a96e338faedd.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-025.jpg",
+      "identity_id": "bbfb3e4a-b389-4391-8141-13b68c0ef2e0",
+      "name": "Memory Lapse",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3586_png.rf.4e9a31ad6cd8db21470262365d19f471.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-026.jpg",
+      "identity_id": "da307ea2-4df7-4d6b-be0f-9dc6ac93db61",
+      "name": "Baldur's Gate",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3561_png.rf.e25d00245ca3d42b7d6ac75bc1a1fc94.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-027.jpg",
+      "identity_id": "67f43ac6-2a58-4b53-b5d7-0330e2a252e2",
+      "name": "Reflecting Pool",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3560_png.rf.a48a9bff2d3762130d8443df79d364d3.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-028.jpg",
+      "identity_id": "555df32f-f8e9-49af-bc4a-1194ea325a97",
+      "name": "Questing Druid // Seek the Beast",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3513_png.rf.43f28838a453fe510fea497f2c0c2461.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-029.jpg",
+      "identity_id": "c8b9fa02-0a0c-4a87-9a00-3c1c7e2f4bfd",
+      "name": "Warping Wail",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3533_png.rf.598bba940767962eb9e47e0d1b1c1e06.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-030.jpg",
+      "identity_id": "88929373-b2c8-4a81-a809-fed87fd5b0d7",
+      "name": "Dandân",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3593_png.rf.3e514000c88b0352482d790a18bf8afd.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-031.jpg",
+      "identity_id": "cb377c27-39a6-42b4-8c89-80a9a2350e81",
+      "name": "Solar Transformer",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3986_png.rf.53bdb85f287bb7373351c4d99da2a453.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-032.jpg",
+      "identity_id": "86ef6474-613f-41fb-931c-d4279b03ed99",
+      "name": "Pyretic Ritual",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3509_png.rf.93602795f63b01a267b826e092eb5ce1.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-033.jpg",
+      "identity_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "name": "Island",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3588_png.rf.9063ee1615b44eb08c2f97849797f4d0.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-034.jpg",
+      "identity_id": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+      "name": "Swiftfoot Boots",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3503_png.rf.3f1d61b110a422e8dd7eebc0ec4f5eb0.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-035.jpg",
+      "identity_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "name": "Island",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3572_png.rf.ef914236690d36f40fac07976b71ae74.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-036.jpg",
+      "identity_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+      "name": "Exotic Orchard",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3556_png.rf.067a5ac1d6bbbbf860c4764911f07d36.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-037.jpg",
+      "identity_id": "709d2f10-1585-48c3-9058-ddd5f62f0452",
+      "name": "Overgrown Farmland",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3557_png.rf.0207c4bb3c207b9279c1ba278232eced.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-038.jpg",
+      "identity_id": "d646e42b-5635-4798-b633-29c093b66a55",
+      "name": "Inspiring Overseer",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3654_png.rf.126e915eaef46afee49ceeda2d23795e.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-039.jpg",
+      "identity_id": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+      "name": "Command Tower",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3565_png.rf.ae45e88e8e73fb4cb2edbea3365a4702.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-040.jpg",
+      "identity_id": "62e44e0d-eda0-4275-8367-49dab9a087c3",
+      "name": "Pernicious Deed",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3662_png.rf.27e3b9614d3e95cddcd381cb0aed2eba.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-041.jpg",
+      "identity_id": "2bd111bb-ce02-414c-b5b7-e0e037d8d96b",
+      "name": "Bolas's Citadel",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3669_png.rf.a33dff367cbf09652d96ea9dc34bc0bb.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-042.jpg",
+      "identity_id": "317169b8-9014-48e6-862b-ca21b706846e",
+      "name": "Hopeful Initiate",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3678_png.rf.2192a52c7ed29b797074fbf10b0ba558.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-043.jpg",
+      "identity_id": "b3c69bf4-880f-4198-a67c-87d23d9c3d41",
+      "name": "Homunculus Horde",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3689_png.rf.2f28aeacb7169fabecc9840c31cc221a.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-044.jpg",
+      "identity_id": "9ad730b5-8950-4215-9319-387e2970dd22",
+      "name": "Exemplar of Light",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3667_png.rf.30c561f5dda8e65b9b8a92c18e9eff71.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-045.jpg",
+      "identity_id": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+      "name": "Garruk's Uprising",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3515_png.rf.c4b1061db8d002c6f26c49a6c2bac269.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-046.jpg",
+      "identity_id": "765863c8-1be0-4bb1-9e9c-db7701cffde3",
+      "name": "Lonely Sandbar",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3602_png.rf.4217a98e8f040f9bee87f4ddbb4488c5.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-047.jpg",
+      "identity_id": "1e943e04-e213-4781-b1a7-935aad8790e1",
+      "name": "Intruder Alarm",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3686_png.rf.51a61ccb221b641c572f178684ced282.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-048.jpg",
+      "identity_id": "a69a24d0-ca58-4a44-8af1-a3bd1608d2f9",
+      "name": "Raise the Past",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3672_png.rf.d208c3f9c50f3acc1f6947e67c38f292.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-049.jpg",
+      "identity_id": "c0adbddc-b070-4c5f-afe0-0474c72a9251",
+      "name": "Gemstone Caverns",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3516_png.rf.19a03f0b6f93ebde6c69ddc6cb86f098.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-050.jpg",
+      "identity_id": "c1624d10-8838-4af8-aea1-a96c0fe6fd6b",
+      "name": "Goldvein Pick",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3482_png.rf.22f831b99a7cbb7d27393a5d7824a090.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-051.jpg",
+      "identity_id": "a731e87b-8d99-4b64-8ee3-8e540d652366",
+      "name": "Malakir Rebirth // Malakir Mire",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3510_png.rf.963f5dab9551ac2fd26eecb1b3fbd527.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-052.jpg",
+      "identity_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+      "name": "Jace Beleren",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3697_png.rf.c9f5ce97a914ce9fb872514fda2d51d9.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-053.jpg",
+      "identity_id": "b0be3f25-edb1-4299-959c-9aad909730ca",
+      "name": "Tarnation Vista",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3782_png.rf.108b35ea98da2139d3d2e7f218839858.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-054.jpg",
+      "identity_id": "49479778-c4c0-43ba-a7b7-45f00d067462",
+      "name": "Maze's End",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4015_png.rf.37e6af18801b25b60b4a02d62161f20f.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-055.jpg",
+      "identity_id": "a731e87b-8d99-4b64-8ee3-8e540d652366",
+      "name": "Malakir Rebirth // Malakir Mire",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3511_png.rf.f3d954d113b3c7796394f9d45077b760.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-056.jpg",
+      "identity_id": "1612a08f-fc1f-45cf-ae03-5f021a46869d",
+      "name": "In the Trenches",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4012_png.rf.836fb49c28f84dff2dfe67da5fbd7249.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-057.jpg",
+      "identity_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "name": "Island",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4024_png.rf.ae0e60851306f71e3ae7c658414d75ac.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-058.jpg",
+      "identity_id": "d8239a86-7184-4005-ba1e-2dddcd756c47",
+      "name": "Snow-Covered Swamp",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3706_png.rf.9e05ac408f9c566d132b5a143c9bfb89.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-059.jpg",
+      "identity_id": "aa1a6646-c1e6-4bff-9092-43ee3e137914",
+      "name": "Archon of Cruelty",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3713_png.rf.bab5151ff9f187b66313c15c183d50d4.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-060.jpg",
+      "identity_id": "53c730c6-2f8c-4af8-b400-b9d573a71e60",
+      "name": "Adaptive Automaton",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3795_png.rf.287c1e70824b249b86969e729a240df7.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-061.jpg",
+      "identity_id": "c0adbddc-b070-4c5f-afe0-0474c72a9251",
+      "name": "Gemstone Caverns",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3245_png.rf.a88c3aef61777cd7efea77218edc5d28.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-062.jpg",
+      "identity_id": "ca9f660b-e07d-4f42-a46e-abd0ca72510c",
+      "name": "Snow-Covered Mountain",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3724_png.rf.bebf9cf33db1c4358a154b6a003cb62e.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-063.jpg",
+      "identity_id": "37a18736-5fe2-4897-809b-013497bdd890",
+      "name": "Past in Flames",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3750_png.rf.ee3f075dbbccd7dd926f9393a4961872.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-064.jpg",
+      "identity_id": "2ccbf0ee-c856-4f67-8579-811fe8571a2e",
+      "name": "Wish",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3726_png.rf.0d201fd4affbbe61765111341ad79b8d.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-065.jpg",
+      "identity_id": "818f908c-9af6-4edc-bb0e-193bc830e2e4",
+      "name": "Chandra, Flameshaper",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3745_png.rf.e0f1e64a3335cb215b00420a70d8ec21.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-066.jpg",
+      "identity_id": "e8065e1d-e937-4b56-8011-78f0d07328a0",
+      "name": "Krenko, Tin Street Kingpin",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3751_png.rf.20f5e53ffaa8bc63654be8141692c3cb.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-067.jpg",
+      "identity_id": "7d5149c6-0e7e-438c-a554-5235c85e2426",
+      "name": "Metallurgic Summonings",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3702_png.rf.d493200321d5e3d38baaed440f1febb7.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-068.jpg",
+      "identity_id": "5da7eea8-bb9e-47ce-a554-8a1ee058bd7a",
+      "name": "Beast Whisperer",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3781_png.rf.146ded34216ce70c938282e3870d21db.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-069.jpg",
+      "identity_id": "d55f6c70-321f-4fb4-bd33-0850ae1a7c36",
+      "name": "Narset's Reversal",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3699_png.rf.a904efba9cab6c285938783c1f7e7ad1.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-070.jpg",
+      "identity_id": "3a59c882-8bb8-49ba-862f-125020dd5bec",
+      "name": "Empty the Warrens",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3823_png.rf.a45fddeb0d09bd5beb2290c85e5ccbe5.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-071.jpg",
+      "identity_id": "721eb5a2-d7cf-4db0-8013-ef3f596c52a5",
+      "name": "Doomsday",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3287_png.rf.d2a3b6d5468182bda6ff56f1ef15f8fd.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-072.jpg",
+      "identity_id": "23216e59-f147-4bb7-a698-12777c2f8584",
+      "name": "Jeweled Lotus",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3286_png.rf.16f1e0bd93ba2a6088c4da44ccaf1db4.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-073.jpg",
+      "identity_id": "a3da7d5b-2c2b-45fe-b9c5-413b8c8fc0a2",
+      "name": "Academy Ruins",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3240_png.rf.49f80a70a27802c428ab32fc64b79e8e.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-074.jpg",
+      "identity_id": "37a18736-5fe2-4897-809b-013497bdd890",
+      "name": "Past in Flames",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3725_png.rf.6efba4eebe8b15f81307c2ae155c03d2.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-075.jpg",
+      "identity_id": "f3dd1f6d-f7d7-4358-8139-7495404f29c7",
+      "name": "Breath Weapon",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3727_png.rf.fab37b9ba0338acc5677b6df3f04656a.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-076.jpg",
+      "identity_id": "eb7b1284-0b2c-4b6a-a389-b2b932838083",
+      "name": "Stump Stomp // Burnwillow Clearing",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3252_png.rf.42f1628d5691763da46dcda4ca46dbfc.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-077.jpg",
+      "identity_id": "6623cb85-fb1e-4561-8b21-0977c25096c2",
+      "name": "Tibalt's Trickery",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3270_png.rf.83e3be6445b263dd1e33e1d006fcdd46.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-078.jpg",
+      "identity_id": "8abe0577-8fdb-4e4a-a871-01b21732c961",
+      "name": "Shuko",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3789_png.rf.ae5142df434a85c529170fe5d72dba20.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-079.jpg",
+      "identity_id": "e1e96802-fd0c-41f1-aa21-3287d75a0e88",
+      "name": "Overwhelming Stampede",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3771_png.rf.023a1745325666e30d298793851e7b0d.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-080.jpg",
+      "identity_id": "7dd189f8-a23f-4b43-b0ef-fb174a9664ba",
+      "name": "Destiny Spinner",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3763_png.rf.ce43c8c1cdafd158f421a2d40fe30ea6.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-081.jpg",
+      "identity_id": "82f18e7d-5c42-47c4-8e74-3fccc9b7b1f0",
+      "name": "Ancient Stirrings",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3769_png.rf.0a0d942225116acb43f8cc9a72526f7e.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-082.jpg",
+      "identity_id": "9afb3b6e-4909-4efa-aa79-81c0229411c9",
+      "name": "Gut Shot",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3728_png.rf.139b0e33a6d1ed3dca5a5b448e70cd18.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-083.jpg",
+      "identity_id": "37a2a31d-51e6-4c07-b4c2-b206ad40eb42",
+      "name": "The Reaver Cleaver",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3276_png.rf.0ad7162688238d07601d5bbd2839928f.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-084.jpg",
+      "identity_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "name": "Island",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3825_png.rf.e7c7cb9f5ede65cd48ed394e5d9e9b4a.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-085.jpg",
+      "identity_id": "84122d81-9634-4d3f-85a5-f6cf4303691a",
+      "name": "Mossborn Hydra",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3757_png.rf.2ed70773a979f6698e2966f72c64b060.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-086.jpg",
+      "identity_id": "2a4bf27f-cf53-4a10-b909-be2ca696649d",
+      "name": "Wrath of Leknif",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3804_png.rf.215efe899576b6f7801ef5f62cadaec8.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-087.jpg",
+      "identity_id": "cff8b4e9-c60c-42c1-ad2e-74ae9d7f3afb",
+      "name": "Vraska, Swarm's Eminence",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3803_png.rf.2861a886f237283269b990f53e722857.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-088.jpg",
+      "identity_id": "555df32f-f8e9-49af-bc4a-1194ea325a97",
+      "name": "Questing Druid // Seek the Beast",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3255_png.rf.d6c7de55a64b76a5fcdc0d4bfaa4ec97.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-089.jpg",
+      "identity_id": "4f0c3154-1917-4bb5-9ba2-446943a88808",
+      "name": "Myra the Magnificent",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3227_png.rf.388d7cf0d721981cdbf48a24f2cdcda7.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-090.jpg",
+      "identity_id": "fb60739e-1dc3-481d-a056-ad72e665c680",
+      "name": "Rite of Replication",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3692_png.rf.34ccaf3aa739e34c1f3699459856e60b.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-091.jpg",
+      "identity_id": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "name": "Arcane Signet",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3257_png.rf.3575f4fa08f62fc03b80e415600b3b41.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-092.jpg",
+      "identity_id": "3c037103-5af0-40a8-bbbe-7f3f5958b6e9",
+      "name": "Vraska, Relic Seeker",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3393_png.rf.1bf027994521ac6cec8f74cf877787df.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-093.jpg",
+      "identity_id": "1e943e04-e213-4781-b1a7-935aad8790e1",
+      "name": "Intruder Alarm",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3695_png.rf.f335d3f29dc6bc46e5618249f93a7837.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-094.jpg",
+      "identity_id": "078def07-ae5d-4591-8db6-d156834aab97",
+      "name": "Etali, Primal Storm",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3735_png.rf.3c77e2b6a61547befa4d5da6359e29bb.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-095.jpg",
+      "identity_id": "c1624d10-8838-4af8-aea1-a96c0fe6fd6b",
+      "name": "Goldvein Pick",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3269_png.rf.6a00c61f07a87717535a93fc37274020.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-096.jpg",
+      "identity_id": "b4d6747c-3516-4e71-be30-af007c6b1dc4",
+      "name": "Apex Devastator",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3305_png.rf.112a7d15eab3be574ad806b99f427faf.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-097.jpg",
+      "identity_id": "45866598-4ee4-46b6-ade2-ffcdbe98e58f",
+      "name": "Necron Deathmark",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3299_png.rf.2da4e36249cad960fe57aed1e41d8297.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-098.jpg",
+      "identity_id": "c23e5b80-08d2-4e24-9908-fe2aa4f30f6f",
+      "name": "Reliquary Tower",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3341_png.rf.e82917d542d56f01b6fae88148547d11.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-099.jpg",
+      "identity_id": "dc974eb4-72b9-4213-887b-8ee684b93420",
+      "name": "Flooded Grove",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3300_png.rf.b4287a56fa758baa69ee892fdecd630a.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-100.jpg",
+      "identity_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "name": "Island",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3354_png.rf.2044f8da8e7cfca76c9b96e99a0a3a18.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-101.jpg",
+      "identity_id": "17039058-822d-409f-938c-b727a366ba63",
+      "name": "Steam Vents",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3352_png.rf.5603deb5cb25b3bbfd09f922658a63e1.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-102.jpg",
+      "identity_id": "c7aecca5-2f67-4245-ab2d-e723d8b23a67",
+      "name": "Expressive Iteration",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3819_png.rf.2c6ba4374537f3b5236c8a54b3ea37c0.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-103.jpg",
+      "identity_id": "39451b4d-cd7a-40da-b457-cb51b609173f",
+      "name": "Seat of the Synod",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3351_png.rf.150b22949c06bbb2cffcf787fa5755a6.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-104.jpg",
+      "identity_id": "14d2979d-5728-42d7-a027-0eb1f754655d",
+      "name": "Talisman of Creativity",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3339_png.rf.a81a9026fe64096be121177d3091d74c.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-105.jpg",
+      "identity_id": "3bdc9211-8eff-4b30-8d6f-d26f4087f77f",
+      "name": "Llanowar Scout",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3259_png.rf.f613ede4028ef41d1b38e7fe6dd7e33d.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-106.jpg",
+      "identity_id": "36cd2364-d113-47d1-b2c4-b088d9eb88dd",
+      "name": "Brainstorm",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3347_png.rf.9e7caad609dce2018a25dfac97e3cae0.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-107.jpg",
+      "identity_id": "c9fe1383-1331-4a58-a45a-3320250221a9",
+      "name": "Woodland Cemetery",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3404_png.rf.1224af83941bc643d7a980aa34c06318.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-108.jpg",
+      "identity_id": "7089512e-f9b6-4d8e-bccc-29e6785cc041",
+      "name": "Impending Flux",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3358_png.rf.b49b3644b15b04532c70bb746c212d70.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-109.jpg",
+      "identity_id": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+      "name": "Swiftfoot Boots",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3875_png.rf.71c5dc23a7fcd9e40d494b59a654d8a0.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-110.jpg",
+      "identity_id": "1b882a0e-0ede-4d1a-bd1a-9b7cffbcde8e",
+      "name": "Three Visits",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3366_png.rf.33f403787440a24ebbe281d5c06c81e8.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-111.jpg",
+      "identity_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "name": "Mountain",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3361_png.rf.09359213007e6718e054828544a26f15.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-112.jpg",
+      "identity_id": "f1e9abfb-c3c8-483e-b446-5c2afc9f6394",
+      "name": "Floodfarm Verge",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3329_png.rf.83ffbc851b8b79998031ba18b52e9fd1.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-113.jpg",
+      "identity_id": "f4819061-b0b5-48ab-af7b-6525c3d2eab7",
+      "name": "Great Furnace",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3840_png.rf.29df1d678c717cfb43ad01e44a578695.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-114.jpg",
+      "identity_id": "c7aecca5-2f67-4245-ab2d-e723d8b23a67",
+      "name": "Expressive Iteration",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3353_png.rf.66ce8fdc955166d2a261aed15104d47a.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-115.jpg",
+      "identity_id": "dd4cf149-2fae-40e5-b50b-639f6bcec65e",
+      "name": "Thousand-Year Storm",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3343_png.rf.f2894206464e0791987b5313efd1486e.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-116.jpg",
+      "identity_id": "8b67d192-9a05-4a47-82ae-5fc4b7834d88",
+      "name": "Berserk",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3411_png.rf.2f4ddc63412e3ff076df35a701a106c0.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-117.jpg",
+      "identity_id": "86ef6474-613f-41fb-931c-d4279b03ed99",
+      "name": "Pyretic Ritual",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3869_png.rf.a33dd137794b0862f0cd1333455b8592.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-118.jpg",
+      "identity_id": "d2075f58-b0e9-4e85-b7e6-0523a27a1d5b",
+      "name": "Bala Ged Recovery // Bala Ged Sanctuary",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3374_png.rf.383c4ab4e3c908200abb7ac0486d0b61.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-119.jpg",
+      "identity_id": "8b27326f-e7b8-4a4d-b589-df459246d19a",
+      "name": "Shadowspear",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3873_png.rf.14c4cce3328ab0e6b0e7152b811ee97a.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-120.jpg",
+      "identity_id": "cce328b9-6100-417e-9ddf-808bbe3e3bc5",
+      "name": "Hushwood Verge",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3375_png.rf.713fd7735e45e2a0dd3060f402576505.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-121.jpg",
+      "identity_id": "ce8af7dd-49df-4419-9776-4157efc60b0f",
+      "name": "Satya, Aetherflux Genius",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3834_png.rf.ee34451398ffa52742a186a681c1be6e.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-122.jpg",
+      "identity_id": "340bbe8b-e987-4c3e-ab4e-9dee63e57d4f",
+      "name": "Phyrexian Metamorph",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3326_png.rf.3ddbee3dcd11050a622dfa7c5a167217.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-123.jpg",
+      "identity_id": "28fe909b-06e0-424c-9f75-c824a25f5865",
+      "name": "Branching Evolution",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3890_png.rf.98d7b7eabe712b47dfb50e14ed1070e9.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-124.jpg",
+      "identity_id": "4bcf4f12-470e-4f73-a19a-643a20084e16",
+      "name": "Night of the Sweets' Revenge",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3378_png.rf.a9b25ce4be5f8525931956c15c437a83.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-125.jpg",
+      "identity_id": "27b047e3-0d41-45e2-98e9-9391d7923a1e",
+      "name": "Exotic Orchard",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3849_png.rf.76f0894f86157e15426fb9e6d4f9f224.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-126.jpg",
+      "identity_id": "57c1a98e-c4fb-4144-9e3e-d0fe6789ba26",
+      "name": "Simic Ascendancy",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3907_png.rf.435ab2b7eb49bde73735c562e2145b8e.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-127.jpg",
+      "identity_id": "f1e9abfb-c3c8-483e-b446-5c2afc9f6394",
+      "name": "Floodfarm Verge",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3845_png.rf.d711928bec146a552fc3172a2595a5e1.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-128.jpg",
+      "identity_id": "31b5d0ad-3a4d-4f43-b0a9-c9f7a362680f",
+      "name": "Season of Loss",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3854_png.rf.db642a45e2989cf55908492b1183d81b.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-129.jpg",
+      "identity_id": "c151e8b7-4b28-4f03-8a81-9bf623f893d7",
+      "name": "Sorin Markov",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3394_png.rf.20a5601231eb502b696a0d3ce3c04de3.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-130.jpg",
+      "identity_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "name": "Island",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3917_png.rf.0bbf5640da1e57c9fb2bd24a5d66ab36.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-131.jpg",
+      "identity_id": "4f597675-0f6d-438c-990c-337171927a5e",
+      "name": "Leyline Axe",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3899_png.rf.6f823aa1629c37509cfbc037fe28e68b.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-132.jpg",
+      "identity_id": "a3da7d5b-2c2b-45fe-b9c5-413b8c8fc0a2",
+      "name": "Academy Ruins",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3877_png.rf.3bb080f0034d9b64d842462005fa4d66.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-133.jpg",
+      "identity_id": "69b52907-8aff-4f2a-a391-7d1ab2669b5c",
+      "name": "End-Raze Forerunners",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3896_png.rf.93e9c6c24b66a264793aef3a65fdf8d6.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-134.jpg",
+      "identity_id": "f122624f-f30d-444e-a62a-939829241045",
+      "name": "Kami of Whispered Hopes",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3856_png.rf.e960a4fef57ca98287afab0b6ddd485d.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-135.jpg",
+      "identity_id": "71a7f695-06b9-461d-9646-ffb975b375fc",
+      "name": "Edgewalker",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3937_png.rf.d24040c6505b26a954fcab65a32eab12.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-136.jpg",
+      "identity_id": "013e4281-4e3e-47c2-ac9a-f570668bcb16",
+      "name": "Maraleaf Pixie",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3878_png.rf.a033481a2307fdf89f7a5c93d2ae704f.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-137.jpg",
+      "identity_id": "43985bbc-a0f6-4812-984e-392bc8562633",
+      "name": "Blood Crypt",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3900_png.rf.62ae5c02d5b63fab669ffeda1c999011.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-138.jpg",
+      "identity_id": "bbfb3e4a-b389-4391-8141-13b68c0ef2e0",
+      "name": "Memory Lapse",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3916_png.rf.c85a804ee4fda8ed270269f8ed193175.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-139.jpg",
+      "identity_id": "e31c15d7-f89e-480b-a22f-5823343342bb",
+      "name": "Citizen",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3427_png.rf.39a681dbf8d13819b12dd0b97cba8c56.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-140.jpg",
+      "identity_id": "e9f5feb2-2c1a-46ce-885a-4f378d7d10af",
+      "name": "Mystic Gate",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3990_png.rf.697c3345b43b626a1f5ee3902119e53f.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-141.jpg",
+      "identity_id": "14d2979d-5728-42d7-a027-0eb1f754655d",
+      "name": "Talisman of Creativity",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3992_png.rf.1deb5112ed208aee161e3f5e5012e0b5.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-142.jpg",
+      "identity_id": "402ec768-76fb-474e-ae74-babc90d833c4",
+      "name": "Sunpetal Grove",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3816_png.rf.0057e5e9c1e0909d816ceb1a54ce0fa4.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-143.jpg",
+      "identity_id": "fc9ec820-4245-4a96-b009-5308a818ca58",
+      "name": "Watery Grave",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3874_png.rf.70730499a76127df8e2bb03f63f90c73.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-144.jpg",
+      "identity_id": "bd176056-cc4b-4de5-a583-c17d80761afc",
+      "name": "Shrine",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3905_png.rf.b05cf2145a32baea310d45c18a3585c3.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-145.jpg",
+      "identity_id": "826d4279-1576-4898-a1c2-26fd547fb0d0",
+      "name": "Treasonous Ogre",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3886_png.rf.31a2e2a1a8dfd43ff236a8b065b94cc6.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-146.jpg",
+      "identity_id": "f6314e50-a610-4fff-8f60-803d23460ff0",
+      "name": "Lizard Blades",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3884_png.rf.dfbd8723d7d20f72258234795f0f2a2d.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-147.jpg",
+      "identity_id": "c56d2c5b-c3e3-4236-bc38-286e250aa4f7",
+      "name": "Vision Charm",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3915_png.rf.ef35dad6d4f3d6449ba0ab7861e7bb11.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-148.jpg",
+      "identity_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "name": "Island",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_3921_png.rf.7bd7fe7d3a1294ec1530a2347a800870.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-149.jpg",
+      "identity_id": "acfa77fd-3610-4f12-9c3c-bd860ce91700",
+      "name": "Rhythm of the Wild",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4001_png.rf.940a9f2ef280043a750e8f88e6991326.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-150.jpg",
+      "identity_id": "53ee4254-fef7-49ec-aafc-0320987764e6",
+      "name": "Kynaios and Tiro of Meletis",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4048_png.rf.015afd7a116653c7cd6c6f66eb8fbab0.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-151.jpg",
+      "identity_id": "bd176056-cc4b-4de5-a583-c17d80761afc",
+      "name": "Shrine",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4019_png.rf.70e2021a16a5ec8d308ad4994c7366bf.jpg",
+      "license": "MIT"
+    },
+    {
+      "file": "crop-152.jpg",
+      "identity_id": "8a52f3c0-2552-4425-b2e3-5496eb2232a7",
+      "name": "Mystic Remora",
+      "source": "https://universe.roboflow.com/victor-5r61a/mtg-rqful/dataset/1",
+      "source_file": "IMG_4044_png.rf.16498e87d2082a3fd2c0936377dbc3dc.jpg",
+      "license": "MIT"
+    }
+  ]
+}
